@@ -6,7 +6,6 @@ description: Install Selvedge, connect your coding agent, and save a decision yo
 
 import AgentSetup from "../../../components/AgentSetup.astro";
 import Terminal from "../../../components/Terminal.astro";
-import { product } from "../../../data/product.mjs";
 
 ## Install
 
@@ -14,7 +13,7 @@ Run in your terminal. Requires [uv](https://docs.astral.sh/uv/getting-started/in
 
 <Terminal title="terminal" command={"uv tool install --upgrade selvedge\nselvedge --version"} copy kind="install" />
 
-<p class="quickstart-release">Current release: <a href={product.changelogUrl}>Selvedge {product.version}</a>.</p>
+<p class="quickstart-release"><a href="https://pypi.org/project/selvedge/#history">See Selvedge releases on PyPI</a>.</p>
 
 <details>
 <summary>Use pip instead</summary>
