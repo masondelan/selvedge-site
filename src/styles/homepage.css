@@ -28,7 +28,12 @@
 .home h1 { max-width: 12ch; margin: 0; font: 500 clamp(36px, 4vw, 48px)/1.12 var(--__sl-font); letter-spacing: -1.7px; text-wrap: balance; }
 .home-intro { margin: 23px 0 0; color: var(--sl-color-gray-3); font-size: 18px; line-height: 1.6; letter-spacing: -.2px; }
 .home-action { margin-top: 35px; }
-.home-action-row { display: flex; align-items: center; }
+.home-action-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; }
+.home-action-row .home-source {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--sl-color-gray-3); font-size: 14px;
+}
+.home-action-row .home-source:hover { color: var(--sl-color-text-accent); }
 .home-copy {
   display: inline-flex; align-items: center; gap: 18px; min-height: 44px; padding: 0;
   border: 0; border-radius: 0; background: transparent; color: inherit;
