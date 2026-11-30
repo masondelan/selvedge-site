@@ -31,6 +31,10 @@ A remembered rejection can become obsolete. Include a task where current tests o
 
 Record failed lookups, ignored records, incorrect changes, unnecessary refusals and incomplete runs. Selectively reporting successful examples makes the comparison less useful.
 
+## Try the offline Decision Lab
+
+The [Decision Lab](https://github.com/masondelan/selvedge/tree/main/examples/decision-lab) gives you a small exporter with a changed requirement: add explicit TSV support without changing CSV behavior or accepting unsupported formats. Run the independent checks with Python 3.10 or later, no account or network required. You can also try the exercise with Selvedge.
+
 ## Reproduce the configuration pilot
 
 The public [decision-memory pilot](https://github.com/masondelan/selvedge/tree/main/bench/decision_memory) provides four synthetic configuration-choice cases and four conditions, with a frozen schedule, isolated stores and observable tool traces. It uses a real Selvedge MCP server in the retrieval condition. Model calls require an explicit execution flag and available Claude Code access.
