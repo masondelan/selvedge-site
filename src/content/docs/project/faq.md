@@ -31,6 +31,20 @@ Selvedge is for anyone using a compatible agent. Connect through local stdio MCP
 
 See [connection requirements and setup options](/reference/compatibility/). Native lifecycle hooks are optional and vary by client.
 
+## Why doesn't `uvx selvedge` connect as an MCP server?
+
+`selvedge` is the command-line tool. `selvedge-server` is the separate MCP entry point. For manual MCP configuration with uv installed, set the command to `uvx` and the arguments to `["--from", "selvedge", "selvedge-server"]`. The equivalent terminal command is:
+
+```sh
+uvx --from selvedge selvedge-server
+```
+
+Do not append another `selvedge` argument after `selvedge-server`. The server communicates over standard input and output, so seeing it start in a terminal is not proof that the editor connected. Follow the [setup instructions for your client](/reference/compatibility/), then [verify that a new session can retrieve a saved decision](/guides/verify-first-decision/).
+
+## Does a successful lookup prove the agent followed the decision?
+
+No. A lookup only shows what the tool returned. To check whether the agent acted on it, inspect the actual diff and run a behavioral test for the constraint. Also test the opposite case: when the original constraint no longer applies, the agent should be able to reconsider the old decision. The [Decision Lab guide](/guides/evaluate-decision-memory/#try-the-offline-decision-lab) shows a small example you can run offline.
+
 ## How do I stop my agent repeating a mistake it already made and reverted?
 
 Give it a queryable per-entity history and make checking it the first instruction. The
