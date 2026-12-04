@@ -22,6 +22,8 @@ selvedge setup
 
 Use https://selvedge.sh/start/quickstart/ and the client-specific guides. The setup wizard supports Claude Code, Cursor, Copilot, Codex, Gemini CLI, and Windsurf. Native lifecycle hooks are optional and vary by client. A manual MCP connection and project instructions are separate parts of setup.
 
+For manual stdio MCP with uv, use `uvx --from selvedge selvedge-server`. Plain `uvx selvedge` starts the CLI, not the stdio server.
+
 Claude Code plugin alternative:
 
 ```text
@@ -31,7 +33,9 @@ Claude Code plugin alternative:
 
 The plugin launcher uses an installed selvedge-server when available, or bootstraps through supported uvx/pipx paths. Consult the setup guide for prerequisites. Verify that the tools load, save a decision, start a later session, and retrieve the same entity.
 
-## Check the installation and review digest (0.3.17)
+## Check the installation and review digest
+
+See [GitHub Releases](https://github.com/masondelan/selvedge/releases/latest) for the current release and the [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.masondelan%2Fselvedge/versions/latest) for the published stdio configuration.
 
 `selvedge demo --mcp` saves a synthetic rejection through local stdio MCP, restarts
 the server and verifies the same record ID and content. Add `--json` for IDs and
