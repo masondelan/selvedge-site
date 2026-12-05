@@ -1,11 +1,35 @@
 ---
 title: What's new
-description: Recent Selvedge releases. Every shipped change is in CHANGELOG.md in the source repo — this page mirrors the most recent releases for at-a-glance browsing.
+description: Selected Selvedge release highlights, with links to the latest release and complete changelog on GitHub.
 ---
 
-The canonical changelog is [`CHANGELOG.md`](https://github.com/masondelan/selvedge/blob/main/CHANGELOG.md)
-in the source repo. This page mirrors the most recent releases for
-at-a-glance browsing.
+See [GitHub Latest](https://github.com/masondelan/selvedge/releases/latest) for
+the current release and [`CHANGELOG.md`](https://github.com/masondelan/selvedge/blob/main/CHANGELOG.md)
+for the complete history. This page collects selected highlights. See
+[Upgrading Selvedge](/upgrade/) for install and compatibility steps.
+
+## v0.3.20 — 2026-12-05
+
+**Recall standalone Git reverts.** Prior-attempt lookup can surface an explicit
+revert imported from Git even if its original attempt was never logged locally.
+The optional CLI `--json-report` and MCP `output_format="report-v1"` expose
+bounded integrity diagnostics. Default recall still returns an empty list on a
+clean miss and does not verify the chain. The SDK minimum is MCP 1.21.1 (within
+1.x). [Release notes](https://github.com/masondelan/selvedge/releases/tag/v0.3.20).
+
+## v0.3.19 — 2026-11-19
+
+**Opt in to read-only storage.** `SelvedgeStorage(path, read_only=True)` opens
+an existing compatible store without initializing or migrating it. This is a
+SQLite access mode, not filesystem confinement.
+[Release notes](https://github.com/masondelan/selvedge/releases/tag/v0.3.19).
+
+## v0.3.18 — 2026-11-01
+
+**Review important decisions first.** GitHub review digests put rejected and
+reverted approaches, explicit revisions, superseded decisions and conditions
+ahead of routine history, subject to the configured output budget.
+[Release notes](https://github.com/masondelan/selvedge/releases/tag/v0.3.18).
 
 ## v0.3.17 — 2026-10-15
 
