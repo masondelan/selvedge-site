@@ -1,15 +1,15 @@
 ---
 title: Upgrading Selvedge
-description: How to upgrade Selvedge across PyPI, Smithery, Glama, and source installs — plus how to silence the version-check notice if you don't want it.
+description: Upgrade Selvedge with your existing installer, update pinned MCP launchers, and verify the result.
 structuredData:
   type: howto
   steps:
     - name: Upgrade the package
-      text: "Run pip install -U selvedge (or pipx upgrade selvedge if you installed with pipx). Schema migrations run automatically on the first command after upgrading."
+      text: "Use your existing method: uv tool upgrade selvedge for an unpinned uv install, pipx upgrade selvedge for pipx, or python -m pip install --upgrade selvedge in the existing Python environment. Update any explicit version pin separately."
     - name: Verify the version
-      text: "Run selvedge --version to confirm you're on the new release."
+      text: "Run selvedge --version in the environment you upgraded, or check the exact version specified in your uvx launcher."
     - name: Run the health check
-      text: "Run selvedge doctor — a single-command check across DB resolution, hook installation, and agent-tool wiring that surfaces anything that regressed."
+      text: "Run selvedge doctor and selvedge demo --mcp for local checks. Restart and verify your actual client separately."
 ---
 
 If you landed here from a one-line stderr notice like
@@ -25,57 +25,56 @@ it points at.
 
 ## The short version
 
-Most people installed Selvedge from PyPI. If that's you:
-
-```bash
-pip install -U selvedge
-```
-
-Then check:
-
-```bash
-selvedge --version
-```
-
-That's it. The DB and `.selvedge/` directory are forward-compatible — schema
-migrations run automatically on the first command after the upgrade.
+Upgrade with the same installer you already use. Check
+[GitHub Latest](https://github.com/masondelan/selvedge/releases/latest) for the
+current version. If you are not sure which installer you used, check
+`uv tool list` and `pipx list` before installing a second copy.
 
 ## By install channel
 
-Selvedge ships through a few different surfaces. The upgrade story is different for
-each, which is why the notice points here rather than hard-coding `pip install -U`.
+<a id="pypi--pip-or-pipx"></a>
 
-### PyPI — `pip` or `pipx`
+### PyPI — `uv`, `pip`, or `pipx`
 
-The default, and what `pip install selvedge` gives you:
+| Existing install | Upgrade command |
+|---|---|
+| Unpinned `uv tool install selvedge` | `uv tool upgrade selvedge` |
+| `pipx install selvedge` | `pipx upgrade selvedge` |
+| `pip install selvedge` | `python -m pip install --upgrade selvedge` in that environment |
+
+Update any explicit Selvedge version pin before upgrading. For a project that
+uses a lockfile, update the requirement and regenerate the lockfile with the
+same package manager. Back up your SQLite database before upgrading if you may
+need to roll back; applicable migrations run on first use.
+
+### MCP clients using `uvx`
+
+`uvx` and a persistent `uv tool install` use separate environments. If your
+client launches `uvx --from selvedge selvedge-server`, its package resolves
+independently of the installed CLI. To select v0.3.20 explicitly:
 
 ```bash
-pip install -U selvedge
+uvx --from 'selvedge==0.3.20' selvedge-server
 ```
 
-If you installed with `pipx` (recommended for CLI tools so it lives in an isolated
-venv):
-
-```bash
-pipx upgrade selvedge
-```
-
-`pipx list` will tell you which one you used if you can't remember.
+For a client config with separate command and arguments, use command `uvx`
+with arguments `["--from", "selvedge==0.3.20", "selvedge-server"]`. Keep the
+existing working directory and database path, then restart your client. Plain
+`uvx selvedge` starts the CLI, not the MCP server.
+See [Quickstart](/start/quickstart/) for setup.
 
 ### Smithery
 
-Smithery serves Selvedge as an MCPB bundle. The agent host (Claude Desktop, etc.)
-re-pulls the bundle on its own update cadence, so for most users this is automatic
-— but you can force it from the
-[Smithery listing](https://smithery.ai/servers/masondelan/selvedge) by reinstalling
-the server in your client. The published bundle version matches the PyPI version.
+Do not rely on Smithery to upgrade Selvedge. Its
+[legacy connection services ended](https://www.smithery.ai/future), and
+v0.3.20 did not publish a Smithery bundle. Use the local PyPI/stdio launcher
+above. If your existing SQLite store is local, keep the client pointed to it.
+Switching launchers does not copy over a remote store.
 
 ### Glama
 
-Glama mirrors the package metadata and refreshes the
-[catalog entry](https://glama.ai/mcp/servers/masondelan/selvedge) automatically. If
-you installed the actual binary via Glama's recommended path (which is `pip install
-selvedge` under the hood), follow the PyPI steps above.
+A catalog entry does not upgrade the running process. For a local install from
+PyPI, follow the steps above for the installer you used.
 
 ### From source
 
@@ -101,11 +100,23 @@ you'll never see the prompt that brought you here.
 ```bash
 selvedge --version
 selvedge doctor
+selvedge demo --mcp
 ```
 
 `selvedge doctor` runs a single-command health check across DB resolution, hook
 installation, agent-tool wiring, and (in v0.3.6+) the last prune timestamp. If
 anything regressed in the upgrade, `doctor` is the fastest way to find it.
+`selvedge demo --mcp` exercises save, restart and readback on a disposable local
+database. It does not prove that your actual client invoked a tool; check that
+in the client after restarting.
+
+## Compatibility for v0.3.20
+
+Selvedge v0.3.20 requires MCP SDK `>=1.21.1,<2.0.0`. Update any separate SDK pin
+below 1.21.1 before upgrading. Default prior-attempt recall still returns a
+list; the advertised MCP output schema now also allows an object for opt-in
+`report-v1`. If you generate client types from that schema, regenerate and
+validate them. See the [recall output contract](https://github.com/masondelan/selvedge/blob/v0.3.20/docs/recall-output.md).
 
 ## Coming from 0.3.10? What changes at 0.3.11
 
@@ -132,23 +143,16 @@ API shape is unchanged, but rows that used to report `proximity_high` can now re
 
 ## If the upgrade breaks something
 
-Selvedge follows [semver](https://semver.org/) and the v0.3.x line is committed to
-**drop-in upgrades** — a `pip install -U selvedge` on a 0.3.x should never require
-config changes or a DB migration you have to think about. Every release from 0.3.8
-through 0.3.11 has been drop-in/additive — no breaking changes, no manual migration
-steps. If something does break:
+1. Check [the changelog](/project/changelog/) for the version you installed.
+2. Run `selvedge doctor --json` and check for private paths or configuration
+   before sharing its output.
+3. File a [GitHub issue](https://github.com/masondelan/selvedge/issues) with your
+   previous version, install method and the relevant redacted output.
 
-1. Capture `selvedge doctor --json` output.
-2. Check [the changelog](/project/changelog/) for the version you upgraded to —
-   most behavioral changes are called out in the **Changed** section.
-3. File an issue at
-   [github.com/masondelan/selvedge/issues](https://github.com/masondelan/selvedge/issues)
-   with the doctor output and the version you came from.
-
-You can roll back with `pip install selvedge==X.Y.Z` (substitute the prior
-version). The schema only ever migrates forward, but the v0.3.x migrations are
-additive — a rollback won't corrupt your DB, you just won't see new fields if you
-recorded data on the newer version first.
+To roll back, install the previous package version using the same installer,
+or revert the version in the MCP launcher and restart the client. Retain the
+current store separately and use a compatible backup if the database was
+migrated. Reinstalling an older version does not undo schema migrations.
 
 ## Silencing the update notice
 
@@ -178,15 +182,12 @@ delete it.
 
 ## Why this page exists
 
-Hard-coding `pip install -U selvedge` into the notice would have been wrong for
-Smithery and Glama users — and we wanted the line short enough to read in a
-glance, which ruled out enumerating channels in stderr. A single short URL keeps
-the notice clean and gives us a place to keep the advice correct as the
-distribution story evolves.
+The notice points here instead of hard-coding an installer command so you can
+follow the instructions that match your existing setup.
 
 ## Next
 
-- [**What's new →**](/project/changelog/) — every release, in order.
+- [**What's new →**](/project/changelog/) — recent highlights and the canonical release notes.
 - [**Configuration →**](/reference/configuration/) — every environment variable,
 including the suppression flags above.
 - [**FAQ →**](/project/faq/) — common gotchas and "why does it work this way".
