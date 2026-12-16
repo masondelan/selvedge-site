@@ -33,7 +33,18 @@ Record failed lookups, ignored records, incorrect changes, unnecessary refusals 
 
 ## Try the offline Decision Lab
 
-The [Decision Lab](https://github.com/masondelan/selvedge/tree/main/examples/decision-lab) gives you a small exporter with a changed requirement: add explicit TSV support without changing CSV behavior or accepting unsupported formats. Run the independent checks with Python 3.10 or later, no account or network required. You can also try the exercise with Selvedge.
+The [Decision Lab](https://github.com/masondelan/selvedge/tree/main/examples/decision-lab) gives you a small exporter with a changed requirement: add explicit TSV support without changing CSV behavior or accepting unsupported formats. To try the untouched baseline, use Git and Python 3.10 or later. The initial clone needs internet access; after that, the plain-file baseline runs offline without an account, a model, an MCP client, or a Selvedge install.
+
+```sh
+git clone https://github.com/masondelan/selvedge.git
+cd selvedge/examples/decision-lab
+LAB_RUN=$(mktemp -d)
+python3 -B tools/prepare.py plain "$LAB_RUN/plain"
+python3 -B evaluator/check.py "$LAB_RUN/plain/workspace" \
+  --manifest "$LAB_RUN/plain/workspace-manifest.json"
+```
+
+The checker should exit with status `1` before any edits: explicit TSV fails, while default CSV, explicit CSV, and rejection of unsupported formats pass. This is the expected starting point, not a setup error. The [lab README](https://github.com/masondelan/selvedge/blob/main/examples/decision-lab/README.md) explains the coding exercise, evaluator limits, and optional Selvedge comparison.
 
 ## Reproduce the configuration pilot
 
