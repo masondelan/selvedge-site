@@ -9,6 +9,7 @@ Save a decision while the context is available, then retrieve the recorded reaso
 ## Start here
 
 - [Evaluate decision memory](https://selvedge.sh/guides/evaluate-decision-memory/): Controls, observable evidence, failures and pilot limitations.
+- [Decision Lab: run the offline baseline](https://selvedge.sh/guides/evaluate-decision-memory/#try-the-offline-decision-lab): Git and Python 3.10+. After cloning, no account, model, MCP client, or Selvedge install. The baseline intentionally exits 1 because explicit TSV is not implemented yet.
 - [Native lifecycle hooks](https://selvedge.sh/guides/agent-lifecycle-hooks/): per-client activation, edit gates, startup context, compaction notifications and validation limits.
 - [Compatibility and capabilities](https://selvedge.sh/reference/compatibility/): released behavior, setup targets, native lifecycle capabilities, storage and limitations.
 - [Verify your first decision](https://selvedge.sh/guides/verify-first-decision/): check recording, fresh-session retrieval and application separately.
