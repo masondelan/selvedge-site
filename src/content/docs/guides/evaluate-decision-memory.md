@@ -46,6 +46,8 @@ python3 -B evaluator/check.py "$LAB_RUN/plain/workspace" \
 
 The checker should exit with status `1` before any edits: explicit TSV fails, while default CSV, explicit CSV, and rejection of unsupported formats pass. This is the expected starting point, not a setup error. The [lab README](https://github.com/masondelan/selvedge/blob/main/examples/decision-lab/README.md) explains the coding exercise, evaluator limits, and optional Selvedge comparison.
 
+Tried the lab? [Share the checker result or the first step that blocked you](https://github.com/masondelan/selvedge/discussions/94). Use the sample project and leave out private code, prompts, paths, and database contents.
+
 ## Reproduce the configuration pilot
 
 The public [decision-memory pilot](https://github.com/masondelan/selvedge/tree/main/bench/decision_memory) provides four synthetic configuration-choice cases and four conditions, with a frozen schedule, isolated stores and observable tool traces. It uses a real Selvedge MCP server in the retrieval condition. Model calls require an explicit execution flag and available Claude Code access.
