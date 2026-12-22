@@ -11,6 +11,12 @@ Selvedge is a local MCP server and CLI for recording code decisions, stated reas
 
 Yes. MIT-licensed. Source: [github.com/masondelan/selvedge](https://github.com/masondelan/selvedge).
 
+## Does Selvedge require an account, API key, or payment card?
+
+No Selvedge account, API key, or payment card is required to install and use the open-source CLI or local stdio MCP server. Selvedge stores its decision history locally in SQLite. Your coding agent or model provider may have separate account and billing requirements.
+
+[Install Selvedge and run the local demo](/start/quickstart/#install) to check it without connecting an agent.
+
 ## Where does my data live?
 
 In a SQLite file under `.selvedge/selvedge.db` next to your code, or `~/.selvedge/selvedge.db` when no project database is found. Run `selvedge init` to create a project database.
