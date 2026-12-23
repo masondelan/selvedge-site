@@ -1,7 +1,7 @@
 ---
 title: Evaluate decision memory in your coding workflow
 description: Test whether saved project decisions are retrieved and applied, with no-memory and maintained-file controls, changed constraints, and visible failure evidence.
-lastUpdated: 2026-09-24
+lastUpdated: 2026-12-23
 ---
 
 Useful decision memory must survive a fresh session and help with the next relevant task. Test retrieval and application separately. Connecting an MCP server, seeing a plausible answer, or counting recorded events is not enough to establish either outcome.
@@ -35,6 +35,8 @@ Record failed lookups, ignored records, incorrect changes, unnecessary refusals 
 
 The [Decision Lab](https://github.com/masondelan/selvedge/tree/main/examples/decision-lab) gives you a small exporter with a changed requirement: add explicit TSV support without changing CSV behavior or accepting unsupported formats. To try the untouched baseline, use Git and Python 3.10 or later. The initial clone needs internet access; after that, the plain-file baseline runs offline without an account, a model, an MCP client, or a Selvedge install.
 
+The commands below use a POSIX shell (for example, Bash or Zsh) with `mktemp` and `python3` available. They are not native PowerShell commands.
+
 ```sh
 git clone https://github.com/masondelan/selvedge.git
 cd selvedge/examples/decision-lab
@@ -46,7 +48,7 @@ python3 -B evaluator/check.py "$LAB_RUN/plain/workspace" \
 
 The checker should exit with status `1` before any edits: explicit TSV fails, while default CSV, explicit CSV, and rejection of unsupported formats pass. This is the expected starting point, not a setup error. The [lab README](https://github.com/masondelan/selvedge/blob/main/examples/decision-lab/README.md) explains the coding exercise, evaluator limits, and optional Selvedge comparison.
 
-Tried the lab? [Share the checker result or the first step that blocked you](https://github.com/masondelan/selvedge/discussions/94). Use the sample project and leave out private code, prompts, paths, and database contents.
+Tried the lab? [Share the checker result or the first step that blocked you](https://github.com/masondelan/selvedge/discussions/94). For a baseline attempt, include your operating system and shell, plus either the first command that failed or whether only explicit TSV failed as expected. Use the sample project and leave out private code, prompts, paths, and database contents.
 
 ## Reproduce the configuration pilot
 
