@@ -37,6 +37,15 @@ The plugin launcher uses an installed selvedge-server when available, or bootstr
 
 See [GitHub Releases](https://github.com/masondelan/selvedge/releases/latest) for the current release and the [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.masondelan%2Fselvedge/versions/latest) for the published stdio configuration.
 
+v0.3.21 preserves `revisit_after`, `expires_when`, `constraint` and `stale_when`
+in native ordinary/collapsed Agent Trace export/import. Complete, unambiguous
+linked decision trails transferred into disjoint receiver history preserve
+explicit supersession targets and per-event times; malformed or overlapping
+linked trails fail without writes. Older exports without target identities
+cannot reconstruct original links; this is not arbitrary merge fidelity or
+record authenticity. See https://selvedge.sh/compare/agent-trace/ and
+https://github.com/masondelan/selvedge/releases/tag/v0.3.21.
+
 `selvedge demo --mcp` saves a synthetic rejection through local stdio MCP, restarts
 the server and verifies the same record ID and content. Add `--json` for IDs and
 versions. Both demo modes use disposable data and skip background update and

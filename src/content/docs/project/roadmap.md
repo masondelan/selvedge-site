@@ -1,9 +1,10 @@
 ---
 title: Roadmap
-description: What shipped in Selvedge v0.3.16, the next validation and remote-access priorities, and the work still under consideration.
+description: Selvedge release history, the next validation and remote-access priorities, and the work still under consideration.
 ---
 
-**Updated October 1, 2026 · current release: v0.3.16.**
+**Planning baseline: October 1, 2026.** For current shipped changes, see
+[What's New](/project/changelog/).
 
 Selvedge's next work is to validate the decision-memory workflow in more real
 clients and projects, and design authenticated access for remote agents.
@@ -12,6 +13,9 @@ Unfinished work below has no promised release date or version. The
 keeps the detailed designs, dependencies and acceptance criteria.
 
 ## Shipped
+
+v0.3.21 improves scoped Agent Trace decision-state preservation and validation.
+See [the release highlights](/project/changelog/#v0321--2026-12-24) for the exact scope.
 
 **v0.3.16 makes recorded decisions easier to inspect and use in review.**
 

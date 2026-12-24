@@ -8,6 +8,23 @@ the current release and [`CHANGELOG.md`](https://github.com/masondelan/selvedge/
 for the complete history. This page collects selected highlights. See
 [Upgrading Selvedge](/upgrade/) for install and compatibility steps.
 
+## v0.3.21 — 2026-12-24
+
+**Preserve more decision state during Agent Trace transfers.** Ordinary and
+collapsed export/import now retain `revisit_after`, `expires_when`, `constraint`
+and `stale_when`. An overdue rejection remains visible in the receiving store's
+stale-decision report. Transfers of a complete, unambiguous native decision
+trail into disjoint receiver history preserve explicit supersession targets and
+per-event timestamps. Malformed or overlapping linked trails are rejected
+atomically rather than reopening a different verdict. Older exports without
+target identities cannot reconstruct those links. This is not arbitrary merge
+fidelity or a guarantee of record authenticity.
+
+Package-description links now use durable URLs, and release preflight checks the
+tag, source version pins, and wheel/sdist metadata before upload. No new runtime
+dependencies or schema migration. See [Agent Trace interop](/compare/agent-trace/)
+and [release notes](https://github.com/masondelan/selvedge/releases/tag/v0.3.21).
+
 ## v0.3.20 — 2026-12-05
 
 **Recall standalone Git reverts.** Prior-attempt lookup can surface an explicit
@@ -423,9 +440,10 @@ and `vcs` from `git_commit`.
 
 ### `selvedge import --format agent-trace`
 
-Round-trips a Selvedge export losslessly — entity, change type, and reasoning
-survive in `dev.selvedge` metadata — and ingests foreign producers best-effort
-(`change_type="modify"`, empty reasoning).
+Preserves entity, change type, and reasoning through `dev.selvedge` metadata
+and ingests foreign producers best-effort (`change_type="modify"`, empty
+reasoning). Not all native decision fields survived early exports; see the
+v0.3.21 repair above.
 
 ### Honest fidelity
 

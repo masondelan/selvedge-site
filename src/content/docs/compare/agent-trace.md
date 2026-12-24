@@ -1,6 +1,7 @@
 ---
 title: Agent Trace interop
-description: Selvedge exports and imports the Agent Trace v0.1.0 record format (shipped in v0.3.9). Wire format + mapping for selvedge export --format agent-trace.
+description: Selvedge Agent Trace v0.1.0 import and export, decision-state preservation in v0.3.21, and cross-tool transfer limits.
+lastUpdated: 2026-12-24
 ---
 
 [Agent Trace](https://agent-trace.dev/) is an open wire format for AI code
@@ -14,7 +15,7 @@ attribution traces, published by Cursor as an RFC in January 2026.
 > as a live, growing ecosystem.
 
 Since **v0.3.9**, `selvedge export --format agent-trace` and `selvedge import
---format agent-trace` ship — Selvedge round-trips Agent Trace **v0.1.0** records.
+--format agent-trace` support exchanging Agent Trace **v0.1.0** records.
 Agent Trace is the wire format; Selvedge is the live capture + query layer that
 emits it, with no runtime dependency on the upstream project.
 
@@ -32,7 +33,8 @@ Selvedge fills both gaps:
 
 The two layers are orthogonal. You can have Selvedge without Agent Trace (you do, by
 default). You can have Agent Trace without Selvedge (consume from another producer).
-Together, you get cross-tool readable history that survives a tool migration.
+The format makes recorded history portable, but the receiver must preserve the
+metadata needed to recreate the decisions.
 
 ## What `selvedge export --format agent-trace` emits
 
@@ -76,22 +78,32 @@ migration-imported events have no line range, so they carry
 fabricated `[1, 1]` placeholder. `--ndjson` streams one record per line for large
 histories; `--collapse-by-session` merges a session's events into a single record.
 
+## Decision-state preservation in v0.3.21
+
+Ordinary and collapsed native Agent Trace export/import now carry
+`revisit_after`, `expires_when`, `constraint` and `stale_when`. An overdue
+rejection remains visible in the receiving store's stale-decision report.
+A complete, unambiguous native decision trail can be transferred into a
+receiver with disjoint history while retaining explicit supersession targets
+and per-event timestamps. In collapsed exports, timestamps remain attached to
+individual events rather than only the session. The importer maps the target
+identity to its corresponding receiving event instead of guessing which verdict
+to reopen.
+
+Malformed or overlapping linked trails fail atomically, without writing a
+partial linked trail. Older exports without target identities cannot recover
+those original links. This does not guarantee arbitrary history merges, the
+completeness of a supplied export, or the authenticity of its contents.
+See the [released transfer contract](https://github.com/masondelan/selvedge/blob/v0.3.21/docs/agent-trace-interop.md#explicit-supersession-and-collapsed-timestamps).
+
 ## Cross-tool observability
 
-Selvedge events are exportable as Agent Trace records, and Agent Trace records can be
-read by:
-
-- **Sentry / Datadog** — link a stack trace to the Selvedge event for the column / env
-var / function involved
-- **GitHub Copilot / Cursor** — show "this change was made by claude-code in
-changeset:add-stripe-billing" inline as you read code
-- **SOC 2 / EU AI Act audit tooling** — emit an immutable, attributable trail of
-every AI-made change
-
-You don't have to wait for any of that to use Selvedge. The local SQLite file is the
-canonical store, and `selvedge export --format agent-trace` is opt-in — a portable,
-documented shape your history can travel in, independent of whether any particular
-standard wins.
+The local SQLite file is the canonical store. `selvedge export --format agent-trace`
+is an opt-in way to carry saved history in a documented format. Foreign producers
+import on a best-effort basis, and foreign consumers may ignore Selvedge-specific
+metadata. Verify the fields and outcomes in the receiving tool before relying on
+an exchanged record. Format support alone is not evidence that an observability,
+agent, or audit product integrates with Selvedge.
 
 ## Why not just use Agent Trace directly?
 
@@ -114,8 +126,9 @@ producers and consumers can be anywhere.
 ## Roadmap
 
 - **v0.3.x** — Selvedge native MCP + CLI interface
-- **v0.3.9** — `selvedge export --format agent-trace` **and** `selvedge import --format agent-trace` shipped (Agent Trace v0.1.0, opt-in and additive). Selvedge both emits and ingests Agent Trace v0.1.0 — export is full-fidelity, import is best-effort for foreign producers.
+- **v0.3.9** — `selvedge export --format agent-trace` **and** `selvedge import --format agent-trace` shipped (Agent Trace v0.1.0, opt-in and additive). Selvedge both emits and ingests Agent Trace v0.1.0; import is best-effort for foreign producers.
 - **v0.3.12** — `selvedge import --format git-notes` — read-only one-way reader for Git-Notes-style attribution (interop, not substitute).
+- **v0.3.21** — scoped native decision-state preservation and atomic linked-trail validation, as described above.
 - **v0.4.0** — PostgreSQL backend + the MCP tool-rename/consolidation
 - **v0.4.1** — HTTP transport + auth (Phase 3.1)
 - **v1.0.0** — webhook events on schema changes, optional Agent-Trace-native push to a remote sink
