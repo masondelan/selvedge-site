@@ -23,7 +23,7 @@ Save a decision while the context is available, then retrieve the recorded reaso
 - [AI coding agent memory across sessions](https://selvedge.sh/agent-memory/): preserve decision records and retrieve them in later sessions. Default lookup uses entity paths and deterministic rules; optional fuzzy lookup ranks candidates with local embeddings.
 - [A local decision audit trail for AI-written code](https://selvedge.sh/audit-trail/): who/what/when/why per entity, searchable, exportable as Agent Trace records.
 - [How Selvedge compares](https://selvedge.sh/compare/agent-tools/): Selvedge vs. AgentDiff / Origin / Git AI / BlamePrompt — captured-live + entity-level + changesets.
-- [Codebase memory MCP servers, compared](https://selvedge.sh/compare/codebase-memory-mcp-servers/): a sourced comparison of code navigation, session context, general memory and decision history. Includes overlap between tools and a later-session retrieval checklist.
+- [Codebase memory MCP servers, compared](https://selvedge.sh/compare/codebase-memory-mcp-servers/): a sourced comparison of code navigation (including jCodeMunch), session context, general memory and decision history. Includes overlap between tools and a later-session retrieval checklist.
 
 - [Revisit a rejected approach](https://selvedge.sh/guides/revisit-a-rejected-approach/): tested CLI walkthrough.
 - [Instruction files and ADRs](https://selvedge.sh/compare/instructions-and-adrs/): choose a record format your team will maintain.
