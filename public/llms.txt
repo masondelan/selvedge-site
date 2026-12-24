@@ -36,6 +36,15 @@ An empty query result means no qualifying record was found, not that the approac
 
 See [GitHub Releases](https://github.com/masondelan/selvedge/releases/latest) for the current release and the [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.masondelan%2Fselvedge/versions/latest) for the published stdio configuration.
 
+v0.3.21 preserves `revisit_after`, `expires_when`, `constraint` and `stale_when`
+in native ordinary/collapsed Agent Trace export/import. Complete, unambiguous
+linked decision trails transferred into disjoint receiver history preserve
+explicit supersession targets and per-event times; malformed or overlapping
+linked trails fail without writes. Older exports without target identities
+cannot reconstruct original links; this is not arbitrary merge fidelity or
+record authenticity. See https://selvedge.sh/compare/agent-trace/ and
+https://github.com/masondelan/selvedge/releases/tag/v0.3.21.
+
 `selvedge demo --mcp` checks save/retrieval across two local MCP server processes
 with disposable data; client activation and hooks remain separate checks.
 `selvedge export --format markdown -o DECISIONS.md --check` checks an optional

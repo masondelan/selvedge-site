@@ -1,7 +1,7 @@
 ---
 title: Selvedge compatibility and capabilities
 description: Check Selvedge agent setup, MCP and CLI support, native lifecycle hooks, local storage, and the limits of recorded decision memory.
-lastUpdated: 2026-10-15
+lastUpdated: 2026-12-24
 ---
 import AgentCompatibility from '../../../components/AgentCompatibility.astro';
 import { product } from '../../../data/product.mjs';
@@ -47,6 +47,12 @@ configuration, activation and hooks remain separate checks. The optional Markdow
 [`export --check`](/reference/cli/#selvedge-export---format-jsoncsvagent-tracemarkdown---since---entity---output-file)
 checks a review digest against existing history without rewriting it.
 
+v0.3.21 preserves four additional decision fields through native Agent Trace
+transfers and preserves explicit supersession targets and per-event times for
+complete, unambiguous trails into disjoint receiver history. It rejects
+malformed or overlapping linked trails atomically. See the
+[scope and limitations](/compare/agent-trace/).
+
 ## When Selvedge is useful
 
 | Need | What Selvedge provides | What you still need to do |
@@ -63,7 +69,7 @@ Selvedge stores explanations explicitly supplied by people or agents. It does no
 
 ## Storage, dependencies and privacy
 
-Run `selvedge init` or setup to create `.selvedge/selvedge.db` in your project. A global fallback and overrides also exist; use `selvedge doctor` to inspect the effective path. The package accepts Python 3.10+ for compatibility; use an upstream-supported Python release as described in the [quickstart](/start/quickstart/#install). Declared runtime dependencies are required. Default history queries need neither an LLM nor embeddings; optional fuzzy lookup uses local embeddings.
+Run `selvedge init` or setup to create `.selvedge/selvedge.db` in your project. A global fallback and overrides also exist; use `selvedge doctor` to inspect the effective path. The package accepts Python 3.10+ for compatibility; use an upstream-supported Python release as described in the [quickstart](/start/quickstart/#install). Declared runtime dependencies are required; the MCP SDK range remains `>=1.21.1,<2.0.0`. Default history queries need neither an LLM nor embeddings; optional fuzzy lookup uses local embeddings.
 
 Your coding client may send retrieved records to its model provider. Local storage does not change that client's policy. An optional usage heartbeat is off by default; the CLI also has a PyPI version check. See the [FAQ](/project/faq/#where-does-my-data-live) and [configuration reference](/reference/configuration/).
 

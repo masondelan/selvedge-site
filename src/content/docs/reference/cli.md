@@ -444,9 +444,12 @@ Parse migration files and backfill schema history.
   `op.drop_table`, `op.alter_column`, `op.rename_table`, `op.create_index`,
   `op.drop_index`, `op.execute()` (with inline SQL parsing)
 - **Agent Trace** (`--format agent-trace`, since v0.3.9) — PATH is an Agent Trace
-  JSON/NDJSON file. Round-trips a `selvedge export --format agent-trace` losslessly
-  (entity, change type, and reasoning survive in `dev.selvedge` metadata); foreign
-  producers import best-effort (`change_type="modify"`, empty reasoning).
+  JSON/NDJSON file. Entity, change type, and reasoning survive in `dev.selvedge`
+  metadata. v0.3.21 also preserves decision conditions and explicit linked-trail
+  state within the [Agent Trace transfer scope](/compare/agent-trace/). Foreign
+  producers import best-effort (`change_type="modify"`, empty reasoning). The
+  native linked-trail importer rejects malformed or overlapping trails atomically;
+  this is not a general lossless merge.
 
 Directories are walked recursively; files are sorted by name for chronological order.
 Bulk inserts are wrapped in a single transaction so a long Alembic history imports
