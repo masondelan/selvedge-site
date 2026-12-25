@@ -1,6 +1,6 @@
 ---
 title: Database paths and configuration
-description: How Selvedge resolves the DB path, environment variables, project vs. global precedence, and the destructive-action opt-in flag.
+description: How Selvedge resolves the SQLite database path, shares decision history safely, and applies environment variables and project configuration.
 ---
 
 Selvedge has very few knobs by design. Since v0.3.10 the settings live in a first-class
@@ -111,8 +111,12 @@ You probably don't want to change these, but for reference:
 | Backoff cap | 1s | exponential, capped |
 
 The defaults are tested via `tests/test_concurrency.py` — 8 threads writing 25 events
-each, all 200 land. If you push past that and start seeing contention, the right
-escalation is the v0.4.0 PostgreSQL backend, not raising these knobs.
+each, all 200 land. [SQLite WAL mode](https://sqlite.org/wal.html#concurrency) allows
+readers to overlap a writer on the same local database, but serializes writes and can
+still encounter contention. These tests do not establish safe multi-host writes.
+Keep concurrent CI jobs on separate stores unless they intentionally access the
+same database on one host. PostgreSQL is a [roadmap proposal](/project/roadmap/),
+not a released storage option in v0.3.21.
 
 ## What lives in `.selvedge/`
 
@@ -126,10 +130,24 @@ escalation is the v0.4.0 PostgreSQL backend, not raising these knobs.
 └── selvedge.db-journal  Transient — only present during a transaction
 ```
 
-You can `.gitignore` everything except `.selvedge/.gitkeep` if you want fresh DBs per
-checkout — useful for monorepos where each microservice maintains its own history.
-For most projects, committing the DB is fine; SQLite + WAL handles concurrent CI
-checkouts well.
+### Can I share the database between agents or CI checkouts?
+
+Agents on the same machine can use the same local SQLite file by resolving the same
+absolute `SELVEDGE_DB` path. Separate Git or CI checkouts normally have separate
+copies. Committing a SQLite file to Git does not synchronize writes across them.
+Do not share a live WAL database through a network filesystem or file-sync service.
+
+Only commit a database when everyone with repository access should see its recorded
+reasoning and diffs; public repositories expose that content, including earlier Git
+history. For private records, add `.selvedge/` to `.gitignore` before first adding or
+committing the database to Git. An ignore rule does not stop tracking a database
+that Git already tracks, or erase records from earlier commits. Review who can
+access the existing history before sharing or publishing it. To move a store, use
+[`selvedge backup`](/reference/cli/#selvedge-backup---output-file---json) to create a
+consistent snapshot, keep it in an appropriate private destination, and verify the
+receiving database path before starting a new session. Do not assume that independent
+copies can be merged automatically. See the [sharing FAQ](/project/faq/#can-i-commit-selvedge-to-git)
+and [agent handoff guide](/guides/share-memory-between-agents/).
 
 ## `.selvedge/config.toml`
 
