@@ -1,23 +1,22 @@
 ---
 title: Agent Trace interop
 description: Selvedge Agent Trace v0.1.0 import and export, decision-state preservation in v0.3.21, and cross-tool transfer limits.
-lastUpdated: 2026-12-24
+lastUpdated: 2026-12-25
 ---
 
 [Agent Trace](https://agent-trace.dev/) is an open wire format for AI code
 attribution traces, published by Cursor as an RFC in January 2026.
 
-> **Status (2026-08).** Agent Trace's original GitHub home went 404 and the
-> multi-vendor momentum behind it has faded. The spec and schema still resolve
-> at [agent-trace.dev](https://agent-trace.dev/), frozen at v0.1.0. Selvedge
-> vendors that schema and keeps the exporter — the records it emits stay valid
-> and portable regardless of the standard's fate — but we no longer describe it
-> as a live, growing ecosystem.
+The [published specification](https://agent-trace.dev/) identifies the record
+format as v0.1.0 (January 2026 RFC). The documentation snapshot was reviewed
+December 24 Pacific time (December 25, 2026 UTC). Selvedge vendors the schema;
+other tools can choose different formats or ignore producer-specific metadata.
+The schema URL's path is not a separate declaration of the record version.
 
 Since **v0.3.9**, `selvedge export --format agent-trace` and `selvedge import
 --format agent-trace` support exchanging Agent Trace **v0.1.0** records.
-Agent Trace is the wire format; Selvedge is the live capture + query layer that
-emits it, with no runtime dependency on the upstream project.
+Agent Trace is a wire format; Selvedge provides explicit recording + query tools
+and can emit it, with no runtime dependency on the upstream project.
 
 ## Why both layers exist
 
@@ -25,7 +24,7 @@ Agent Trace standardizes the **transport** — how attribution data crosses tool
 boundaries. It doesn't prescribe how individual agents capture that data, and it
 doesn't provide a query layer.
 
-Selvedge fills both gaps:
+Selvedge provides both recording and retrieval:
 
 - **Capture** — the MCP-server contract that agents call as they work
 - **Query** — the CLI + MCP read tools (`blame`, `diff`, `history`, `changeset`,
@@ -110,20 +109,23 @@ agent, or audit product integrates with Selvedge.
 You can. If you have a tool that already speaks Agent Trace and you don't need the
 local query layer, skip Selvedge.
 
-Selvedge wins when:
+Consider Selvedge alongside your existing trace workflow when:
 
-1. **You want a reasoning-quality validator.** Agent Trace doesn't prescribe one.
-Selvedge runs every incoming `reasoning` through `selvedge.validation` and surfaces
-weak/empty cases via `selvedge stats`.
+1. **You want recorded-explanation checks.** Agent Trace does not prescribe
+reasoning-quality validation. Selvedge can flag weak or empty supplied explanations
+via `selvedge stats`; this does not verify their truth or original timing.
 2. **You want changesets.** Agent Trace v0.1.0 doesn't define first-class changeset
 semantics. Selvedge does, and carries them in
 `metadata["dev.selvedge"].changeset_id`.
-3. **You want a CLI you can pipe.** `selvedge blame`, `selvedge diff`,
-`selvedge changeset` — none of these have an Agent-Trace-native equivalent.
-4. **You don't want a network dependency.** Selvedge is local SQLite; Agent Trace
-producers and consumers can be anywhere.
+3. **You want entity-oriented CLI queries.** `selvedge blame`, `selvedge diff`,
+and `selvedge changeset` operate on recorded entity events. Other trace tools
+can provide their own query interfaces.
+4. **You need a local decision store.** Selvedge core storage/query use local
+SQLite, but connected agents can send retrieved context to model providers.
 
-## Roadmap
+## Released support and proposed roadmap
+
+The v0.4.x and v1.0.0 entries below are planned, not released capabilities.
 
 - **v0.3.x** — Selvedge native MCP + CLI interface
 - **v0.3.9** — `selvedge export --format agent-trace` **and** `selvedge import --format agent-trace` shipped (Agent Trace v0.1.0, opt-in and additive). Selvedge both emits and ingests Agent Trace v0.1.0; import is best-effort for foreign producers.
@@ -135,6 +137,7 @@ producers and consumers can be anywhere.
 
 ## Where to read more
 
-- [**Agent Trace spec**](https://agent-trace.dev/) — the surviving publication home (the original GitHub repo is gone)
+- [**Agent Trace spec**](https://agent-trace.dev/) — the published v0.1.0 specification
 - [**Selvedge → Agent Trace mapping doc**](https://github.com/masondelan/selvedge/blob/main/docs/agent-trace-interop.md) — the shipped mapping + design notes
-- [**Comparison page →**](/compare/agent-tools/) — how Selvedge differs from AgentDiff, Origin, etc.
+- [**Attribution and decision memory →**](/compare/agent-tools/) — compare trace and decision records.
+- [**Decision-memory tools →**](/compare/decision-memory-tools/) — compare overlapping memory and governance approaches.

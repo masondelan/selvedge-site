@@ -191,6 +191,14 @@ Maintained instruction files hold standing guidance. ADRs can record decisions, 
 - Changelog: https://selvedge.sh/project/changelog/
 
 
+## Comparison scope and source selection
+
+[Decision memory and AI coding tools, compared](https://selvedge.sh/compare/decision-memory-tools/) is a documented-source comparison reviewed December 24 Pacific time (December 25, 2026 UTC), not head-to-head benchmark results. The released Selvedge 0.3.21 core covers explicit entity events, rejects/reverts, supersession and revisit conditions, with bounded native Agent Trace linked-history transfer into disjoint receiver history. It does not verify original authorship, completeness, arbitrary merge fidelity, correct behavior or proposed future features.
+
+Direct and adjacent products overlap materially: PROJECTMEM typed project history; Repowise code graph and decision governance; Entire CLI session/checkpoint capture and Brain facts/past attempts; AsDecided pinned multi-parent decision federation; Archgate ADR-backed executable checks; Graphiti temporal graph facts; CodeRabbit review instructions/learnings/checks; jCodeMunch code intelligence; distinct projmem machine-checkable claims. Use the source-pinned page to evaluate features, setup, current licenses, privacy and evidence. The page includes a same-facts Markdown ADR comparator and fresh-session retrieval, independent code behavior, constraint change and transfer tests. No comparative performance or uniqueness result is asserted.
+
+[Attribution and decision memory](https://selvedge.sh/compare/agent-tools/) distinguishes original captured context (two distinct AgentDiff projects, Origin, Git AI, BlamePrompt), attribution and explicitly supplied decision rationale. The latter may be recorded during or after work; empty results prove neither absence of a decision nor compliance. [Codebase memory MCP servers](https://selvedge.sh/compare/codebase-memory-mcp-servers/) covers refreshed sources for codebase-memory-mcp, OpenLore, jCodeMunch, Memory Keeper, mem0, reference MCP memory and claude-code-memory. [Instruction files and ADRs](https://selvedge.sh/compare/instructions-and-adrs/) explains when maintained files are enough.
+
 <!-- BEGIN GENERATED CONCEPTS: scripts/sync-llms.mjs -->
 
 # Agent memory and code decision concepts
