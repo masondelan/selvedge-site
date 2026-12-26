@@ -43,6 +43,8 @@ An empty query result does not establish that an approach was never tried. A ret
 
 Keep standing guidance in the instruction file, describe architectural tradeoffs in ADRs, and use Selvedge for entity queries when that makes the decision easier to find. These are complementary choices, not a requirement to migrate every existing record.
 
+Architecture tools can also validate ADRs or enforce rules. See the [broader decision-memory comparison](/compare/decision-memory-tools/) for concrete examples and a same-facts evaluation baseline.
+
 Try the smallest useful loop in a real project: preserve one decision, retrieve it in a later session, and check whether the record helps with the next task. That demonstrates retrieval in that case; it does not establish a general productivity benefit.
 
 Sources: [Selvedge MCP tools](/reference/mcp-tools/), [setup and quickstart](/start/quickstart/), and [release history](/project/changelog/).

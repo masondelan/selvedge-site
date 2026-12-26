@@ -143,7 +143,7 @@ const SELVEDGE_ROW = {
   granularity: "**Entity** — DB column, table, env var, dep, API route, function",
   mechanism: "**MCP server** — an agent or person explicitly logs a change",
   grouping: "**Changesets** — named feature/task slugs across many entities",
-  priorAttempts: "**Yes** — `prior_attempts` surfaces tried-and-rejected paths",
+  priorAttempts: "Entity-keyed `prior_attempts` retrieves recorded rejected/reverted outcomes; absence is not proof",
   storage: "SQLite",
 };
 
@@ -175,10 +175,16 @@ function comparePage(cmp) {
   for (const d of cmp.differences) body.push(`- ${d}`);
   body.push("");
   body.push(`## When ${cmp.tool} might fit you better`, "", cmp.whenThem, "");
+  if (cmp.sources?.length) {
+    body.push("## Sources and scope", "", "We maintain Selvedge. These are documentation/source snapshots reviewed December 24 Pacific time (December 25, 2026 UTC), not comparative tests. Check upstream for current compatibility and licensing. Selvedge scope is [v0.3.21](https://github.com/masondelan/selvedge/releases/tag/v0.3.21).", "");
+    for (const source of cmp.sources) body.push(`- ${source}`);
+    body.push("");
+  }
   body.push(
     "## See also",
     "",
-    "- [How Selvedge compares (full table) →](/compare/agent-tools/)",
+    "- [Attribution and decision memory →](/compare/agent-tools/)",
+    "- [Decision-memory tools →](/compare/decision-memory-tools/)",
     "- [Selvedge vs. git blame →](/compare/git-blame/)",
     "- [Agent Trace interop →](/compare/agent-trace/)",
     "- [Quickstart →](/start/quickstart/)",

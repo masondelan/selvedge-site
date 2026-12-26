@@ -15,7 +15,7 @@
 // there (not here) whenever the tool surface changes.
 
 export const ONE_LINER =
-  "Long-term memory for AI-coded codebases — including what was already tried and rejected. A git blame for AI agents, for the why rather than which model touched which line — captured live, by the agent, as the change happens.";
+  "Long-term memory for AI-coded codebases — including what was already tried and rejected. A git blame for AI agents, for the why rather than which model touched which line — explicitly recorded by an agent or person, during or after the work.";
 
 /** @typedef {{name: string, text: string}} HowToStep */
 
@@ -221,137 +221,134 @@ args = ["--from", "selvedge", "selvedge-server"]`,
 
 export const comparisons = [
   {
-    slug: "openlore",
-    lastUpdated: "2026-11-01",
-    tool: "OpenLore",
-    description:
-      "Selvedge vs. OpenLore: two deterministic, local-first memory layers for coding agents. The split is testimony vs. derivation \u2014 and what each one does with a rejected decision.",
-    summary:
-      "OpenLore is the closest thing to Selvedge in the category, and the most useful comparison because of it: both are local-first, both are deterministic, and neither puts an LLM in the retrieval path. The difference is where the memory comes from, and what survives in it.",
-    them: {
-      reasoning:
-        "**Derived** \u2014 tree-sitter static analysis of code state, plus commit-gated decision notes",
-      granularity: "AST node (18 languages + 12 IaC)",
-      mechanism: "MCP server \u2014 one-time index + commit-time certificates",
-      grouping: "Call-graph edges",
-      priorAttempts:
-        "Purged \u2014 `rejected` is an inactive status, dropped from the queryable store after each decision sync",
-      storage: "SQLite graph in `.openlore/`",
+    "slug": "openlore",
+    "lastUpdated": "2026-12-25",
+    "tool": "OpenLore",
+    "description": "Selvedge vs. OpenLore: explicit decision history by entity alongside code intelligence, anchored decisions and lifecycle governance.",
+    "summary": "OpenLore v3.11.2 and Selvedge 0.3.21 overlap on local-first developer context and decisions. OpenLore combines indexed code structure, proactive context, pre-edit checks, decision receipts and lifecycle controls. Selvedge focuses on explicit entity-keyed decision events, rejected or reverted approaches, and their reconsideration and transfer.",
+    "them": {
+      "reasoning": "Anchored notes and decisions, static analysis-derived context and durable lifecycle evidence",
+      "granularity": "Code/symbol anchors with documented coverage of 21 languages and 13 infrastructure-as-code formats",
+      "mechanism": "MCP, index, proactive context, edit checks and optional enforcement",
+      "grouping": "Code relationships, session briefs and decision/spec context",
+      "priorAttempts": "Lifecycle statuses, rejection annotations/tombstones and status ledger; inactive draft-store entries generally purged except durable conflicts",
+      "storage": "Local-first index and decision/spec records; inspect optional feature configuration"
     },
-    differences: [
-      "**Determinism is shared ground here, not a differentiator.** Against most of this category Selvedge leads on having no model in the storage or retrieval path. OpenLore is deterministic-native too \u2014 its own description is \"no LLM in the hot path\" \u2014 so that argument doesn't separate the two, and we won't pretend it does.",
-      "**Testimony vs. derivation.** OpenLore derives what it knows from the code as it stands: a static analysis can always be recomputed, so it can only ever describe the state that survived. Selvedge stores the explanation an agent or person supplied when recording a change; the record may be written during or after the work. Testimony is not re-derivable from the repository, which is exactly why it's worth keeping.",
-      "**What happens to a rejected decision.** This is the sharp one. In OpenLore, `rejected` is one of the inactive statuses, and `purgeInactiveDecisions` drops those from the store after every decision sync \u2014 the annotation survives in the synced spec markdown, but the *queryable record* does not. In Selvedge the store is append-only: a rejection is a first-class, permanent, queryable fact, and `prior_attempts` is built to return it. Nothing in a purged store can answer \"has this been tried, and how did it turn out?\"",
-      "**Entity granularity vs. AST node.** OpenLore's node coverage is broader across languages. Selvedge's entities are the things you search for six months later that have no AST node at all \u2014 `users.email`, `env/STRIPE_SECRET_KEY`, `deps/stripe`.",
+    "differences": [
+      "**Deterministic retrieval is shared ground.** Both projects emphasize local deterministic retrieval; this is not a unique advantage. Check the deployment and optional feature configuration separately.",
+      "**What you need to look up.** OpenLore indexes code and anchors decisions to symbols and specifications, with rename/staleness evidence. Selvedge records events against an explicitly named entity, including non-code entities such as `users.email`, an environment variable or a dependency.",
+      "**Rejected decisions and their lifecycle.** OpenLore's pinned store code generally purges inactive draft-store entries unless a durable lifecycle conflict exists, while its syncer preserves concurrent rejection tombstones and durable ADR/spec annotations. Its append-only lifecycle ledger records status transitions and associated metadata. This is not absence of negative decision history. Compare retrieval of a rejected approach, complete recorded rationale, review condition and explicit supersession in your own workflow.",
+      "**Handoff and enforcement.** OpenLore documents session brief/compaction handoff, edit checks, code leases and optional enforcement. Selvedge's native client adapter capabilities vary, and an MCP lookup is not proof the next edit complies."
     ],
-    whenThem:
-      "If what you want is a deterministic map of the code as it exists now \u2014 call graphs, AST-level structure, broad language coverage, decisions kept in step with the current spec \u2014 OpenLore is a strong and genuinely well-built fit, and its language coverage is wider than ours. Reach for Selvedge when the question you need answered is about the path *not* taken.",
+    "whenThem": "Choose OpenLore to evaluate code intelligence and proactive context together with anchored decisions and lifecycle checks. Choose Selvedge when the entity-keyed decision event, rejected/reverted outcomes, later reconsideration or bounded native history transfer is the primary record you need. You can also use both; decide which record is authoritative.",
+    "sources": [
+      "[OpenLore v3.11.2 source README](https://github.com/clay-good/OpenLore/blob/77eefd612802c51cb4ee01de2791df9a8e9adf46/README.md#what-your-agent-gets)",
+      "[Decision store lifecycle](https://github.com/clay-good/OpenLore/blob/77eefd612802c51cb4ee01de2791df9a8e9adf46/src/core/decisions/store.ts#L265-L319)",
+      "[Concurrent rejection handling](https://github.com/clay-good/OpenLore/blob/77eefd612802c51cb4ee01de2791df9a8e9adf46/src/core/decisions/syncer.ts#L138-L151) and [durable annotations](https://github.com/clay-good/OpenLore/blob/77eefd612802c51cb4ee01de2791df9a8e9adf46/src/core/decisions/syncer.ts#L697-L756)",
+      "[Lifecycle ledger](https://github.com/clay-good/OpenLore/blob/77eefd612802c51cb4ee01de2791df9a8e9adf46/src/core/decisions/ledger.ts#L1-L49) (MIT project)"
+    ]
   },
   {
-    slug: "agentdiff",
-    lastUpdated: "2026-11-01",
-    tool: "AgentDiff",
-    // Two unrelated projects ship under this name. The row below describes
-    // sunilmallya/agentdiff; codeprakhar25/agentdiff is ed25519-signed
-    // cross-agent provenance. An unfalsifiable comparison row is worse
-    // than no row.
-    description:
-      "Selvedge vs. AgentDiff: explicitly recorded explanations vs. reasoning inferred afterward from a diff. Compare entity-level and line-level records.",
-    summary:
-      "Both address \"why did the agent write this?\" AgentDiff infers an answer afterward from the diff. Selvedge stores an explanation explicitly supplied by an agent or person, during or after the work.",
-    them: {
-      reasoning: "Inferred post-hoc by Claude Haiku from the diff at session end ([sunilmallya/agentdiff](https://github.com/sunilmallya/agentdiff); not to be confused with [codeprakhar25/agentdiff](https://github.com/codeprakhar25/agentdiff), which does signed cross-agent provenance)",
-      granularity: "Line",
-      mechanism: "Claude Code lifecycle hooks → local daemon",
-      grouping: "None",
-      priorAttempts: "None",
-      storage: "JSONL on disk",
+    "slug": "agentdiff",
+    "lastUpdated": "2026-12-25",
+    "tool": "AgentDiff",
+    "description": "Selvedge vs. AgentDiff: compare explicit entity decisions with Claude Code prompt, session and line-attribution capture. Disambiguate two projects named AgentDiff.",
+    "summary": "This page compares Selvedge with sunilmallya/agentdiff v0.1.0. That AgentDiff records original Claude Code prompts and task context, line attribution, and LLM-assisted enrichment. Selvedge keeps descriptions supplied with entity-keyed decision events. A separate project, codeprakhar25/agentdiff, provides multi-agent traces and optional signing; it is not the same tool.",
+    "them": {
+      "reasoning": "Original prompts and task context plus LLM-assisted enrichment",
+      "granularity": "Line and session",
+      "mechanism": "Claude Code lifecycle capture",
+      "grouping": "Session log, session and tour views",
+      "priorAttempts": "Review past session and attribution context; test what prior outcomes the workflow can retrieve",
+      "storage": "Per-session JSONL and Git notes"
     },
-    differences: [
-      "**Testimony, not reconstruction.** AgentDiff feeds the finished diff to a second LLM that never saw the original prompt. What it returns may well be right — the problem is that it is *unverifiable and nonreproducible*: nothing distinguishes an accurate reconstruction from a merely plausible one, and re-running it can categorise the same change differently. Selvedge stores the explanation supplied with a record. It does not verify that the explanation came from the original editing context; an empty `reasoning` means no explanation was supplied.",
-      "**Entity-level, not line-level.** Selvedge attributes the things you actually search for — `users.email`, `env/STRIPE_SECRET_KEY`, `deps/stripe` — so six months later you query the column, not a line range that has since moved.",
-      "**Changesets.** Selvedge groups every event in a multi-file feature under one slug (`add-stripe-billing`); AgentDiff has no grouping.",
-      "**It reads, too.** `prior_attempts` lets the agent ask \"was this tried and reverted?\" *before* it edits. A post-hoc capture tool only ever writes.",
+    "differences": [
+      "**Recorded versus inferred evidence.** AgentDiff captures original prompts and session context and can enrich attribution using a model. Selvedge stores a supplied explanation, possibly entered retrospectively. Neither a summary nor an explanation proves the original author's intent or the correctness of a change.",
+      "**Entity-oriented reads.** Selvedge records a named entity and explicit reject/revert events; `prior_attempts` can retrieve these records before another edit. Compare that with retrieving a relevant prompt, session, code line or attribution trail.",
+      "**Feature scope.** Selvedge's `changeset_id` groups explicitly logged events across entities. AgentDiff documents session-level organization; compare which boundaries reflect your team's work.",
+      "**Two tools with this name.** codeprakhar25/agentdiff v0.1.30 documents multi-agent live hooks, commit-scoped Agent Trace v0.1 records with optional configured signing, Git refs/branch buffer, optional pre-push GitHub API and MCP context/intent reporting. Do not generalize from one repository to the other."
     ],
-    whenThem:
-      "If you want a zero-config, fully passive trail that works with *any* tool (no MCP support required) and you're fine with after-the-fact LLM-inferred summaries at line granularity, a hook-based tool like AgentDiff is simpler to drop in.",
+    "whenThem": "Evaluate the sunilmallya project if you want Claude Code prompt and session capture with line attribution and developer views. Evaluate the codeprakhar25 project separately for its documented cross-agent trace workflow. If you primarily need entity-specific rejection history and reconsideration conditions, compare Selvedge and the other decision-memory tools.",
+    "sources": [
+      "[sunilmallya/agentdiff source README](https://github.com/sunilmallya/agentdiff/blob/2b656460c71c3d1d12bf698ad132215f5c57d003/README.md) (MIT, v0.1.0)",
+      "[codeprakhar25/agentdiff source README](https://github.com/codeprakhar25/agentdiff/blob/f9ffbd2b742826b27de7584e104da455d1635f64/README.md) (v0.1.30; consult repository license terms)"
+    ]
   },
   {
-    slug: "origin",
-    lastUpdated: "2026-11-01",
-    tool: "Origin",
-    description:
-      "Selvedge vs. Origin: stated reasoning captured through MCP vs. automatic prompt receipts from agent lifecycle hooks. Entity-level rejected paths vs. line-level git-notes attribution.",
-    summary:
-      "Origin ([opsworks-co/origin-cli](https://github.com/opsworks-co/origin-cli)) captures automatically — agent lifecycle hooks record prompt receipts live, per turn, anchored to commits in git notes. Selvedge captures the agent's *stated reasoning* through MCP. The trade is coverage vs. content: receipts everywhere, or testimony where it matters.",
-    them: {
-      reasoning:
-        "Prompt receipts, captured live per turn — prompt, diff, tokens; no stated rationale",
-      granularity: "Line",
-      mechanism: "Agent lifecycle hooks + global git post-commit hook",
-      grouping: "Branch-level `trail` view; no entity-spanning changesets",
-      priorAttempts:
-        "None — `rework` flags reverted AI code post-hoc, without rationale",
-      storage: "Git notes (`refs/notes/origin`) + a sessions branch; optional cloud sync",
+    "slug": "origin",
+    "lastUpdated": "2026-12-25",
+    "tool": "Origin",
+    "description": "Selvedge vs. Origin: prompt and diff receipts, cross-session continuation context and explicit code-entity decision history.",
+    "summary": "Origin records original prompt/diff receipts per agent turn, attribution, and cross-session continuation context. Selvedge stores explicitly supplied explanations, rejected and reverted approaches, and review conditions keyed to a named entity. Both can make previous context available later, by different mechanisms.",
+    "them": {
+      "reasoning": "Original turn prompt and diff, token/cost context and continuation brief",
+      "granularity": "Line, turn and session",
+      "mechanism": "Agent lifecycle hooks and Git notes",
+      "grouping": "Session and branch trail views",
+      "priorAttempts": "Rework detection and memory continuation briefs; inspect their context for the task",
+      "storage": "Git notes and session records; optional sync"
     },
-    differences: [
-      "**Receipts vs. testimony.** Origin records what the prompt and the diff were — automatically, across a dozen-plus agents. Selvedge stores a stated explanation when an agent or person records a change; its timing and source depend on that logging workflow. A receipt can tell you a change followed a prompt; it can't tell you which alternatives were weighed and killed.",
-      "**Rejected paths.** Origin's `rework` command detects AI code that was later reverted or heavily modified — a post-hoc diff heuristic yielding a rework-rate report, with no rationale attached and no queryable record of *why* the approach died. Selvedge's `prior_attempts` returns the tried → reverted → re-opened trail with the stated reason at each step.",
-      "**Entity-level granularity.** Selvedge's unit is the column / env var / route / dependency / function, with prefix queries — not lines that drift as the file evolves.",
-      "**Read path for the agent.** `prior_attempts`, `blame`, `diff`, and `stale_decisions` are callable by the agent mid-task, and the SessionStart digest pushes standing verdicts into new sessions. Origin's queries (`origin why`, `origin blame`, session search) are developer-facing; nothing pushes a prior verdict back into the agent's context.",
+    "differences": [
+      "**Receipts and stated reasons.** Origin preserves the original prompt and diff; Selvedge stores the explanation an agent or person explicitly supplies with an event. Both can illuminate a decision, but neither alone establishes why it was actually made.",
+      "**Past attempts.** Origin documents rework signals and continuation memory enabled by default. Selvedge lets users record an explicit reject or revert, query the affected entity, and reopen that record explicitly when new evidence warrants reconsideration.",
+      "**Entity scope.** A named function, column, route or dependency is the unit of Selvedge's history; Origin's receipts connect context and attribution to code and session activity.",
+      "**Choose a read path.** Origin has developer queries and cross-session continuation briefs. Selvedge provides CLI/MCP entity queries and optional client-dependent lifecycle adapters. Verify retrieval and the subsequent behavior separately."
     ],
-    whenThem:
-      "If you want automatic, zero-cooperation capture across a dozen-plus agents — prompts, diffs, and token costs riding along in git notes with optional cloud sync — Origin's coverage and near-zero adoption friction beat an MCP-cooperation model. Reach for Selvedge when what you need back is the reasoning and the rejected paths, not the receipts.",
+    "whenThem": "Evaluate Origin for prompt/diff receipts, line attribution, rework and cross-session continuity. Evaluate Selvedge for supplied rationale and explicit decision/attempt history keyed to entities. Inspect client coverage and optional sync settings before capturing private material.",
+    "sources": [
+      "[Origin source README](https://github.com/opsworks-co/origin-cli/blob/16351128690db6c84fd24b7876f53fc501ba027a/README.md) (MIT)",
+      "[Origin v0.20261129.453 release](https://github.com/opsworks-co/origin-cli/releases/tag/v0.20261129.453)"
+    ]
   },
   {
-    slug: "git-ai",
-    lastUpdated: "2026-11-01",
-    tool: "Git AI",
-    description:
-      "Selvedge vs. Git AI: explicitly recorded entity decisions and changesets alongside git-notes attribution metadata. See Selvedge's Agent Trace interchange support.",
-    summary:
-      "Git AI stores attribution metadata in git notes under its own Git AI standard. Selvedge is complementary: it adds explicitly recorded explanations, a query layer, and changesets, and can also emit the Agent Trace v0.1.0 record format.",
-    them: {
-      reasoning: "Attribution metadata",
-      granularity: "Line",
-      mechanism: "Agent-invoked checkpoint \u2192 Git notes at commit",
-      grouping: "None",
-      priorAttempts: "None",
-      storage: "Git notes",
+    "slug": "git-ai",
+    "lastUpdated": "2026-12-25",
+    "tool": "Git AI",
+    "description": "Selvedge vs. Git AI: explicit entity decision records and changesets alongside checkpoint-based line attribution under the Git AI standard.",
+    "summary": "Git AI v1.7.8 records AI line attribution through agent-invoked checkpoints and Git notes under its own Git AI standard. Selvedge is complementary: it records supplied explanations, rejected or reverted approaches and named entity histories, with opt-in Agent Trace v0.1.0 transfer.",
+    "them": {
+      "reasoning": "AI attribution and associated metadata",
+      "granularity": "Line and checkpoint",
+      "mechanism": "Agent-invoked checkpoints → Git notes at commit (README says no Git hooks)",
+      "grouping": "Commit/checkpoint context",
+      "priorAttempts": "Inspect attribution and checkpoint history; evaluate the available evidence for your decision",
+      "storage": "Git notes"
     },
-    differences: [
-      "**Reasoning, not just attribution.** Git AI records *who/what* touched a line. Selvedge stores a supplied explanation of *why* alongside an explicitly logged change; it does not guarantee when that explanation was written.",
-      "**A query layer.** `selvedge blame`, `diff`, `history`, `changeset`, and `search` are first-class. Git-notes attribution has no equivalent CLI you can pipe.",
-      "**Capture workflow.** Git AI's own README states it does *not* rely on git hooks: the agent calls `git-ai checkpoint`, and attribution lands in git notes at commit time. That is cooperative snapshotting \u2014 it records what the agent chose to check point, when it chose to. Selvedge also depends on explicit logging; the record may be written during or after the change.",
-      "**Agent Trace interop.** Selvedge also emits [Agent Trace](https://agent-trace.dev/) v0.1.0 records — see the [Agent Trace interop page](/compare/agent-trace/). (Git AI itself has since moved to its own Git AI standard rather than Agent Trace.)",
-      "**Entity-level + changesets** for querying the history of a column or a whole feature, not a line.",
+    "differences": [
+      "**Reasoning and attribution.** Git AI identifies line attribution evidence; Selvedge preserves explicitly supplied reasons and decision outcomes for entities. Compare the actual patch and independent checks before trusting either record.",
+      "**Query mechanisms.** Git AI has CLI statistics/JSON and Git note inspection, including `git log --show-notes=ai`. Selvedge provides entity-specific `blame`, `diff`, `history`, `changeset` and `search` queries.",
+      "**Capture workflow.** Git AI's README states it does not rely on Git hooks; agent checkpoints record attribution into Git notes. Selvedge likewise depends on explicit recording, whether during or after a change.",
+      "**Interchange.** Git AI publishes its own Git AI standard (v3.0.0 at the pinned snapshot). Selvedge supports Agent Trace v0.1.0; its [native transfer contract](/compare/agent-trace/) is bounded. Do not assume either system preserves the other's additional metadata."
     ],
-    whenThem:
-      "If all you need is line-level attribution metadata living in git notes under Git AI's own standard — and you don't need captured reasoning or a query layer — Git AI is a focused fit.",
+    "whenThem": "Evaluate Git AI for line-level AI attribution that resides with Git history and its own query/statistics tooling. Use an explicit decision log alongside it if you also need rejected alternatives, reconsideration conditions and entity history.",
+    "sources": [
+      "[Git AI v1.7.8 source README](https://github.com/git-ai-project/git-ai/blob/118f1084f47b0c8553773a4c1ad0cb7d14ab2f33/README.md) (Apache-2.0)",
+      "[Git AI Standard v3.0.0](https://github.com/git-ai-project/git-ai/blob/118f1084f47b0c8553773a4c1ad0cb7d14ab2f33/specs/git_ai_standard_v3.0.0.md)"
+    ]
   },
   {
-    slug: "blameprompt",
-    lastUpdated: "2026-11-01",
-    tool: "BlamePrompt",
-    description:
-      "Selvedge vs. BlamePrompt: explicitly logged entity changes with supplied reasoning and changesets vs. prompt-only line attribution from a git hook.",
-    summary:
-      "BlamePrompt records the prompt behind a line. Selvedge records the full structured change event — entity, change type, diff, the agent's reasoning, and the changeset it belongs to — and lets the agent query it back.",
-    them: {
-      reasoning: "Prompt-only",
-      granularity: "Line",
-      mechanism: "Agent-lifecycle hooks + post-commit hook",
-      grouping: "None",
-      priorAttempts: "None",
-      storage: "Local",
+    "slug": "blameprompt",
+    "lastUpdated": "2026-12-25",
+    "tool": "BlamePrompt",
+    "description": "Selvedge vs. BlamePrompt: explicit code-entity decisions alongside prompt/response attribution, receipts and audit history.",
+    "summary": "BlamePrompt v1.0.1 records prompt and response summaries, model/cost/token and file/range/receipt metadata, with Git notes and search/audit workflows. Selvedge records supplied reasoning and outcomes for a named code entity, with changesets and explicit supersession.",
+    "them": {
+      "reasoning": "Prompt and response summaries with model/accounting and receipt information",
+      "granularity": "File/range and related prompt/response activity",
+      "mechanism": "Agent capture and Git note workflow",
+      "grouping": "Relevant prompt/response and change receipts",
+      "priorAttempts": "Search and audit prior prompts and context; test prior-outcome retrieval for your workflow",
+      "storage": "Git notes, optional SQLite cache, optional explicit cloud sync"
     },
-    differences: [
-      "**Reasoning vs. raw prompt.** BlamePrompt keeps the prompt text. Selvedge keeps the agent's intent for *this* change, validated for quality (empty / generic reasoning is flagged in `selvedge stats`).",
-      "**Entity-level** attribution with prefix queries, not line attribution that decays as code moves.",
-      "**The agent can read its history** via `prior_attempts` / `blame` / `diff` before it acts.",
-      "**Changesets** group a feature's events across files; BlamePrompt has no grouping.",
+    "differences": [
+      "**Explanations and receipts.** BlamePrompt keeps prompt/response context and more than the prompt alone. Selvedge's supplied explanation can capture a choice or a rationale for rejecting an alternative. It is not guaranteed original intent. Recorded quality flags in `selvedge stats` do not prove accuracy or completeness.",
+      "**Entity queries.** Selvedge uses explicitly named functions, columns, dependencies, routes and other entities. BlamePrompt uses source/receipt metadata and provides VS Code/CLI search and audit views.",
+      "**Retrieval before editing.** Selvedge's `prior_attempts` can return explicitly recorded rejected or reverted outcomes with supplied rationale. Test how the record is retrieved and how it changes subsequent behavior; connecting a tool alone does not guarantee use.",
+      "**Data handling.** BlamePrompt documents optional cloud sync; inspect your configuration and what is shared. Selvedge local storage does not prevent connected agent providers receiving retrieved context."
     ],
-    whenThem:
-      "If you only want the prompt-of-record stapled to a line and nothing more, BlamePrompt is the minimal version of the idea.",
-  },
+    "whenThem": "Evaluate BlamePrompt if prompt/response provenance, model and usage context, and Git-linked receipts are what your team needs to inspect. Evaluate Selvedge when individual code-entity decisions and rejected approaches require structured retrieval and later reconsideration.",
+    "sources": [
+      "[BlamePrompt v1.0.1 source README](https://github.com/Ekaanth/blameprompt/blob/baa0ac9c57f040ff79416c3d887f9597bbd5642a/README.md) (MIT)"
+    ]
+  }
 ];

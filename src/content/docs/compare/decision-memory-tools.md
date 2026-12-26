@@ -1,0 +1,92 @@
+---
+title: Decision memory and AI coding tools, compared
+description: A sourced comparison of coding-agent decision history, memory, trace capture, architecture governance and review tools, with a practical test for choosing between them.
+lastUpdated: 2026-12-25
+structuredData:
+  type: techarticle
+---
+
+Coding agents and teams have more than one kind of memory to preserve: the code as it exists, the conversation that produced a patch, the reason an approach was accepted or rejected, and the rules a new change must satisfy.
+
+The useful question is not which tool has the most features. It is **which record must survive a handoff, and what evidence will you need before trusting it?**
+
+We maintain Selvedge. This is a documentation- and source-based comparison reviewed December 24 Pacific time (December 25, 2026 UTC), using the specific [source snapshots below](#sources-and-scope). It is not an independent benchmark, a security audit, or a claim that one product is uniquely capable. Product features overlap, and availability may depend on a client, configuration, or plan.
+
+## Where Selvedge fits today
+
+Selvedge **0.3.21** is a local SQLite decision-history MCP server and CLI. Its distinctive use case is an explicitly recorded decision about an entity such as a function, database column, API route, environment variable, or dependency. A record can carry an explanation, rejected or reverted outcome, constraint, evidence reference, review condition, and explicit supersession.
+
+- **Record and retrieve:** an agent or person calls `log_change` and later queries `prior_attempts` for the relevant entity. Empty results mean no qualifying record was found, not that the approach was never tried. The core storage and deterministic lookup need no model call.
+- **Reconsider:** supported dates, conditions and subsequent-change signals can surface a decision for review; they do not prove that an assumption is false or automatically reverse a rejection.
+- **Transfer:** 0.3.21 native ordinary and collapsed Agent Trace transfers preserve explicit supersession targets and per-event times for complete, unambiguous linked trails into disjoint receiver history. Malformed or overlapping linked trails are rejected atomically. Foreign producer/consumer fidelity must be checked separately. This is not general lossless history merging, authenticity, or an independently verified decision passport.
+- **Verify what you can:** optional integrity checks and the offline [Decision Lab](/guides/evaluate-decision-memory/#try-the-offline-decision-lab) address distinct questions. The event-chain check helps detect modification; it does not prove authorship, correctness, complete logging, or that an agent applied a decision. The Lab has independent behavioral probes for its synthetic code fixture.
+
+Selvedge is MIT-licensed, with no account, payment card or API key required for the local core. Compatible clients may send retrieved data to their model providers; optional features and installation can involve network access. [Client adapters](/guides/agent-lifecycle-hooks/) vary; capture and retrieval are not automatic guarantees.
+
+For the exact released scope, see [0.3.21](https://github.com/masondelan/selvedge/releases/tag/v0.3.21), [Agent Trace interop](/compare/agent-trace/) and the [MCP tools](/reference/mcp-tools/).
+
+## Direct peers and adjacent tools
+
+| Tool | What its sources describe | When to evaluate it |
+|---|---|---|
+| **Selvedge 0.3.21** | Explicit entity-keyed events, reject/revert and supersession history, revisit/expiry signals, local deterministic lookup, changesets and bounded native interchange. | A second agent needs the stated reason a particular code entity should or should not change, and the evidence to reconsider it. |
+| **[PROJECTMEM v0.3.8](https://github.com/riponcm/projectmem/blob/v0.3.8/README.md)** | MIT; local append-only typed issue, hypothesis, attempt, fix, decision and note log. Explicit supersession, Git churn/staleness cues, import mapping/dry runs, and advisory precommit/edit hooks (documented as non-blocking). | You want a lightweight project journal for investigations, attempted fixes and decisions with Git-aware reminders. Compare its typed entries and handoff behavior to Selvedge's entity queries and linked transfer contract. |
+| **[Repowise v0.65.0](https://github.com/repowise-dev/repowise/blob/v0.65.0/docs/layers/DECISIONS.md)** | AGPL-3.0 with separate commercial licensing; integrated code graph and governance, recorded/mined rationale and rejected alternatives, governed-file evidence, Git-change review signals, reaffirm/supersede/deprecate, tracked YAML export/import of in-force decisions and cross-repository queries. | You want decisions tied to an existing code-intelligence graph, governed files and review lifecycle. Local-only/manual workflows are available; inspect its optional models, telemetry and hosted sync settings. |
+| **[Entire CLI v0.14.1](https://github.com/entireio/cli/blob/v0.14.1/README.md) + [Entire Brain v0.6.0](https://github.com/entireio/entire-brain/blob/v0.6.0/README.md)** | MIT-licensed CLI and Brain; CLI captures agent sessions/checkpoints in Git refs, supports search and resume; Brain retains durable manual or inferred facts, past attempts and outcomes, source references and brief/recall/verify workflows. Current CLI architecture describes removal of file-restoring rewind. | You need session provenance and handoff context, or durable facts derived from agent work. Check transcript push defaults/private-remote options and Brain's optional hosted sync and model-backed fact extraction before using private material. |
+| **[AsDecided](https://github.com/asdecided/core/blob/afc99a024535b068cbbae3f61387f20c67f592e0/docs/federation.md)** | Apache-2.0; typed Markdown decisions, deterministic local validation, read-only MCP and a gate, plus exact content pins for inherited decision corpora with multiple parents, source-qualified overrides and conflict handling. | Different repositories or teams need reviewed decisions with explicit authority and inheritance. Federation and integrity of pinned sources address concerns beyond a single history database. |
+| **[Archgate v0.63.1](https://github.com/archgate/cli/blob/v0.63.1/README.md)** | Apache-2.0; repository-local ADRs paired with executable TypeScript rules, file/line/ADR findings, CI and precommit checks. | The team needs an architectural rule enforced by a deterministic test, not merely a retrieved explanation. Existing rules and their coverage matter. |
+| **[Graphiti v1.0.1](https://github.com/getzep/graphiti/blob/v1.0.1/README.md)** | Apache-2.0; temporal context graph with fact provenance, validity/invalidation and hybrid retrieval. Configured graph storage, LLM and embedding provider; local models are supported. | Information changes over time across multiple domains, and graph relationships or historical validity matter more than a compact project-specific decision log. |
+| **[CodeRabbit](https://docs.coderabbit.ai/pr-reviews/review-instructions)** | PR review with repository/path instructions, knowledge-base learnings and configurable checks; review and blocking behavior depend on settings and plan. | You already review PRs and want repository conventions or automated review feedback at that stage. Inspect which learnings and checks are retained and how they affect later PRs. |
+| **[jCodeMunch](https://github.com/jgravelle/jcodemunch-mcp/blob/5086bd562749f13fca91c1c21542a8321ec0ed6e/README.md)** | Local indexed symbol retrieval, call hierarchy and change-impact queries; documented network opt-outs. Free non-commercial use; paid commercial license. | The agent first needs to understand a codebase's structure and fetch relevant source. A code index and a decision log can complement each other. |
+| **[projmem](https://github.com/m4ll0k/projmem/blob/b3ae44a126ef63929a8a8289128ec61eaa677251/README.md)** (m4ll0k; distinct from PROJECTMEM) | Local SQLite/tree-sitter, drift-aware typed and machine-checkable claims, live checks, selected Claude Code hook denial and advisory behavior elsewhere; PolyForm Noncommercial license (commercial licensing separate). | You want claims tested against code and an explicit hook to intervene in supported situations. Verify client coverage and the license for your use. |
+
+These are starting points, not exclusive categories. For example, several peers already cover rejected alternatives, code-linked staleness, local-only retrieval, multi-project decisions, provenance or automated policy checks. A durable decision record does not by itself replace a policy evaluator or a PR reviewer.
+
+For more source-navigation/session-memory products, see [codebase memory MCP servers](/compare/codebase-memory-mcp-servers/). For line attribution and prompt/response trails, see [attribution and decision memory](/compare/agent-tools/). Maintained [instruction files and ADRs](/compare/instructions-and-adrs/) are also an appropriate baseline.
+
+## Choose by the job, not by the label
+
+| If the requirement is... | Compare... |
+|---|---|
+| Preserve a stated decision, rejection and later reconsideration about a specific code entity | Selvedge, PROJECTMEM, Repowise and maintained ADRs. |
+| Carry decisions and authority across separately owned repositories | AsDecided federation, Repowise's cross-repository queries and Selvedge's bounded native transfer; test explicit links and conflict behavior. |
+| Recover sessions, receipts and an agent's working context | Entire CLI/Brain, Origin and other session/attribution tools. |
+| Revalidate architecture or claims, or enforce an applicable rule | Archgate, projmem and configured PR checks. |
+| Retrieve symbol source, impact and relationships | jCodeMunch, OpenLore, codebase-memory-mcp and Repowise. |
+| Store changing general facts and relationships across agents | Graphiti and other general-memory systems. |
+
+Check what is actually stored and what the next agent actually reads. Do not infer participation from an installed MCP server, a configured hook, a successful import or a retrieved record alone.
+
+## A fair evaluation you can reproduce
+
+Run the same task and provide the same decision facts to each workflow. Include an ordinary Markdown ADR or `DECISIONS.md` baseline with the same alternatives, entity names, evidence and review rules. Do not compare a richly recorded database against an intentionally incomplete file.
+
+1. **Capture:** record one accepted approach, one rejected alternative, and the stated reason and condition that could reopen it.
+2. **Handoff:** start a fresh agent or tool. Inspect whether it retrieves the correct entity/record, reason, outcome and source, without pasting the previous conversation.
+3. **Apply the decision:** independently inspect the actual file diff and run behavior checks. Score retrieval separately from correct behavior and scope.
+4. **Change a constraint:** arrange a case in which the old reason still holds and one in which it no longer does. Check whether each system helps preserve or reconsider the decision instead of blindly obeying or ignoring it.
+5. **Check transfer:** export or share only intentionally selected synthetic records. Test preservation of explicit links, conflicting or incomplete records, and the receiver's treatment of provenance. Record unknowns rather than assuming fidelity.
+6. **Measure operational cost:** installation and maintenance effort, privacy and model-provider dependencies, response size, latency, and false warnings. Do not equate the number of captured records to successful user adoption.
+
+A concrete starting point is Selvedge's [offline Decision Lab](/guides/evaluate-decision-memory/#try-the-offline-decision-lab). Its synthetic CSV/TSV exercise checks behavior and file scope; the plain baseline does not require Selvedge. It is a bounded starting point, not comparative results for the products in this article.
+
+## What this comparison does not claim
+
+We do not claim that a saved explanation is the agent's original thought, an integrity digest establishes authenticity, or a product's source-described feature establishes comparative performance. The tools may be composed; define the authoritative record and the review step rather than duplicating every record in multiple systems.
+
+Selvedge's [roadmap](/project/roadmap/) discusses future decision and verification improvements. A proposed implementation, private prototype or evaluation does not count as a shipped capability. This comparison describes the released 0.3.21 product, not a future release.
+
+## Sources and scope
+
+These source snapshots are linked to the claims above. Pinned commits or tagged releases establish what documentation we reviewed; they do not establish that each integration was exercised. Consult upstream for current permissions, versions, license terms and setup.
+
+- PROJECTMEM: [v0.3.8 README](https://github.com/riponcm/projectmem/blob/v0.3.8/README.md), [changelog](https://github.com/riponcm/projectmem/blob/v0.3.8/CHANGELOG.md).
+- Repowise: [v0.65.0 README](https://github.com/repowise-dev/repowise/blob/v0.65.0/README.md), [decision layer](https://github.com/repowise-dev/repowise/blob/v0.65.0/docs/layers/DECISIONS.md).
+- Entire: [CLI v0.14.1 README](https://github.com/entireio/cli/blob/v0.14.1/README.md), [CLI license](https://github.com/entireio/cli/blob/v0.14.1/LICENSE), [session/checkpoint architecture, pinned snapshot](https://github.com/entireio/cli/blob/360fff117acab8e1a1935e67522cd2207fb4d46f/docs/architecture/sessions-and-checkpoints.md), [Brain v0.6.0 README](https://github.com/entireio/entire-brain/blob/v0.6.0/README.md).
+- AsDecided: [pinned README](https://github.com/asdecided/core/blob/afc99a024535b068cbbae3f61387f20c67f592e0/README.md), [federation](https://github.com/asdecided/core/blob/afc99a024535b068cbbae3f61387f20c67f592e0/docs/federation.md). This is a main-branch snapshot; not a version equivalence claim.
+- Archgate: [v0.63.1 README](https://github.com/archgate/cli/blob/v0.63.1/README.md).
+- Graphiti: [v1.0.1 README](https://github.com/getzep/graphiti/blob/v1.0.1/README.md).
+- CodeRabbit: [review instructions](https://docs.coderabbit.ai/pr-reviews/review-instructions), [learnings](https://docs.coderabbit.ai/knowledge-base/learnings), [knowledge base](https://docs.coderabbit.ai/knowledge-base/index); living documentation reviewed December 24 Pacific time.
+- jCodeMunch: [pinned README](https://github.com/jgravelle/jcodemunch-mcp/blob/5086bd562749f13fca91c1c21542a8321ec0ed6e/README.md), [license](https://github.com/jgravelle/jcodemunch-mcp/blob/5086bd562749f13fca91c1c21542a8321ec0ed6e/LICENSE).
+- projmem: [pinned README](https://github.com/m4ll0k/projmem/blob/b3ae44a126ef63929a8a8289128ec61eaa677251/README.md), [license](https://github.com/m4ll0k/projmem/blob/b3ae44a126ef63929a8a8289128ec61eaa677251/LICENSE).
+- Selvedge: [v0.3.21 release](https://github.com/masondelan/selvedge/releases/tag/v0.3.21), [native transfer contract](https://github.com/masondelan/selvedge/blob/v0.3.21/docs/agent-trace-interop.md), [CLI and MCP reference](/reference/mcp-tools/).

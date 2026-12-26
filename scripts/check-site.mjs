@@ -80,6 +80,7 @@ while (pending.length) {
   pending.push(...graph.get(url));
 }
 assert.deepEqual(urls.filter(url => !visited.has(url)), [], 'Every sitemap page must be reachable through HTML links');
+assert(graph.get(site + '/')?.has(site + '/compare/decision-memory-tools/'), 'Homepage must link directly to the decision-memory tools comparison');
 for (const [hash, target] of Object.entries(legacyDestinations)) {
   assert(ids.get(site + '/').has(hash.slice(1)), `No-JavaScript fallback for ${hash}`);
   const url = new URL(target, site);
