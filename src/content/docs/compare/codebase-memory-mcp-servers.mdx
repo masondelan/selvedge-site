@@ -1,6 +1,7 @@
 ---
 title: Codebase memory MCP servers, compared
 description: Compare codebase-memory-mcp, OpenLore, jCodeMunch, Memory Keeper, mem0 and Selvedge by code navigation, session recall, decision history and local setup.
+lastUpdated: 2026-12-25
 structuredData:
   type: techarticle
 ---
@@ -9,7 +10,7 @@ For **codebase memory in a compatible agent**, start with the information you ne
 
 If you are looking for a **codebase-memory-mcp alternative**, Selvedge fits the decision-history part of the problem. It does not replace a code structure index or call graph. You can also keep codebase-memory-mcp and add Selvedge for recorded reasons and outcomes.
 
-We maintain Selvedge. This is a documentation-based comparison, reviewed September 24, 2026 (jCodeMunch added December 24, 2026), with [versioned sources below](#sources-and-scope). It is not a benchmark of the other tools.
+We maintain Selvedge. This is a documentation-based comparison, reviewed December 24 Pacific time (December 25, 2026 UTC), with [versioned sources below](#sources-and-scope). It is not a benchmark of the other tools.
 
 For a hands-on Selvedge evaluation, start with the [agent-neutral quickstart](/start/quickstart/), then [verify a real decision in a fresh session](/guides/verify-first-decision/).
 
@@ -22,20 +23,20 @@ For a hands-on Selvedge evaluation, start with the [agent-neutral quickstart](/s
 | **General memory** | What facts and preferences should an agent retrieve later? | mem0, the reference MCP memory server, claude-code-memory |
 | **Decision history** | Why did we choose this, what did we reject, and when should we reconsider? | Selvedge, maintained ADRs; also inspect the decision features in the tools above |
 
-These are selection questions, not exclusive categories. For example, codebase-memory-mcp now documents an ADR-management tool, OpenLore documents anchored decisions, and Memory Keeper can store decisions as context items.
+These are selection questions, not exclusive categories. codebase-memory-mcp documents ADR management with status, deciders and supersession; OpenLore documents anchored decisions and lifecycle checks; Memory Keeper can store decisions as context items. For PROJECTMEM, Repowise, Entire, AsDecided, Archgate, Graphiti and other decision-memory approaches, see the [broader comparison](/compare/decision-memory-tools/).
 
 ## The servers, side by side
 
 | Server | Documented focus | Storage and setup considerations |
 |---|---|---|
-| [codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) | A persistent code graph, structural and semantic queries, and architecture decision records | Native executable and release assets; SQLite-backed local storage. Its documentation states no required hosted service or API key. |
-| [OpenLore](https://github.com/clay-good/OpenLore) | Static analysis, code relationships, anchored notes and decisions, and optional change guardrails | Local-first index; its core path requires no API key. Check the documented configuration of optional features. |
+| [codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) | A persistent code graph, structural/semantic queries, local embedding and ADR management (v0.13.0 release; current source snapshot) | MIT; native executable and release assets, SQLite-backed local storage. Check optional experimental Smart CI and CBM Lens beta settings separately. |
+| [OpenLore](https://github.com/clay-good/OpenLore) | Static analysis, anchored decisions, code relationships, proactive context, pre-edit checks, receipts, session briefs and optional enforcement (v3.11.2) | MIT; local-first index. Check optional features and decision lifecycle handling; see [the detailed comparison](/compare/selvedge-vs-openlore/). |
 | [jCodeMunch](https://github.com/jgravelle/jcodemunch-mcp) | Symbol-level source retrieval using a tree-sitter index; call hierarchy and change-impact queries | Python package (`uv tool install jcodemunch-mcp`); local index under `~/.code-index/`. The documentation describes opt-outs for savings reporting and tokenizer downloads. Non-commercial use is free; commercial use requires a paid license. See the license below. |
-| [Memory Keeper](https://github.com/mkreyman/mcp-memory-keeper) | Persistent task context, decisions, progress and checkpoints across sessions | Node-based MCP server with SQLite storage; agents must save and restore the relevant context. |
-| [mem0](https://github.com/mem0ai/mem0) | Memory extraction and retrieval for agents and applications | Self-hosted and managed options. The documented default uses an LLM and embeddings; inspect provider and storage configuration before assuming offline operation. |
-| [Reference MCP memory server](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) | Entities, relationships and observations in a knowledge graph | Local JSONL file; configure its location so later sessions use the same store. |
-| [claude-code-memory](https://github.com/ViralV00d00/claude-code-memory) | Coding activity, patterns and relationships | Requires a separately configured Neo4j database, local or cloud. |
-| **Selvedge** | Recorded reasons and outcomes for functions, columns, routes and other entities | Local SQLite under `.selvedge/`; MCP and CLI. Core queries require no LLM. Recording and retrieval are explicit. |
+| [Memory Keeper](https://github.com/mkreyman/mcp-memory-keeper) | Persistent task context, decisions, progress, channels and checkpoint/continue workflows (source package 0.15.1) | MIT; Node-based MCP with SQLite. Minimal profile documents eight tools; agents must save and restore context. |
+| [mem0](https://github.com/mem0ai/mem0) | General memory extraction and retrieval for agents and applications, including temporal and multi-level memory (source Python package 2.2.1) | Apache-2.0; self-hosted and managed options. Inspect model, embedding and storage configuration before assuming offline operation. |
+| [Reference MCP memory server](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) | Entities, relationships and observations in a knowledge graph (source memory package 2.2.4) | Local JSONL with locking/atomic replacement; stdio/HTTP and documented stateless support. Configure storage for later sessions. See [mixed license terms](https://github.com/modelcontextprotocol/servers/blob/27190e142ff46b7795382ebdb54bff916d751726/src/memory/LICENSE). |
+| [claude-code-memory](https://github.com/ViralV00d00/claude-code-memory) | Coding activity, recorded decisions, patterns and relationships (older source snapshot, no release verified) | Requires a separately configured Neo4j database, local or cloud. README says MIT; linked license file was not available in the reviewed snapshot. |
+| **Selvedge 0.3.21** | Recorded reasons and outcomes for functions, columns, routes and other entities; explicit reconsideration and bounded native transfer | MIT; local SQLite under `.selvedge/`, MCP/CLI. Deterministic core needs no LLM; recording and retrieval are explicit. |
 
 A local memory server does not make the whole coding workflow offline: the connected agent may send retrieved content to its model provider. Installation and optional models can also require downloads.
 
@@ -44,7 +45,7 @@ A local memory server does not make the whole coding workflow offline: the conne
 - **Need code navigation or impact analysis?** Start with codebase-memory-mcp, OpenLore or jCodeMunch. Check language coverage and the queries you need on your own repository.
 - **Need to resume an interrupted agent session?** Start with Memory Keeper's save/checkpoint/restore workflow.
 - **Need facts or preferences across an application?** Compare mem0's extraction and retrieval approach with a simpler explicitly maintained knowledge graph.
-- **Need the reason an approach was rejected?** Try Selvedge's entity-keyed `prior_attempts`, or maintain an indexed set of [instructions and ADRs](/compare/instructions-and-adrs/). Other servers also store decisions; compare their retrieval and revision behavior before choosing.
+- **Need the reason an approach was rejected?** Try Selvedge's entity-keyed `prior_attempts`, or maintain an indexed set of [instructions and ADRs](/compare/instructions-and-adrs/). Other servers also store decisions; compare their retrieval and revision behavior before choosing. The [decision-memory comparison](/compare/decision-memory-tools/) includes more direct peers and a fair evaluation checklist.
 
 Before adding another server, check whether your current tool already stores the information you need. Multiple servers can coexist, but overlapping records need a clear source of truth and a retrieval rule.
 
@@ -91,12 +92,12 @@ No. Local storage describes where the server keeps records. A connected coding a
 
 ## Sources and scope
 
-The descriptions above summarize these repository documentation snapshots. We have not run a comparative reliability, speed or memory benchmark. Features and setup can change; consult the current upstream instructions before installation.
+The descriptions above summarize these repository documentation snapshots. Package versions identified in source are not registry-publication claims; claude-code-memory remains an older pinned source. We have not run a comparative reliability, speed or memory benchmark. Features and setup can change; consult the current upstream instructions before installation.
 
-- [codebase-memory-mcp README](https://github.com/DeusData/codebase-memory-mcp/blob/5958f546dc0f9af9b856f4bbc1e709382ba8425f/README.md)
-- [OpenLore README](https://github.com/clay-good/OpenLore/blob/986ef410de6b4c7ef84b9e84e7f0d51eec228ad8/README.md)
+- [codebase-memory-mcp README](https://github.com/DeusData/codebase-memory-mcp/blob/f3e4ab84025075a30df2d20d76417f97de69d28b/README.md)
+- [OpenLore README](https://github.com/clay-good/OpenLore/blob/77eefd612802c51cb4ee01de2791df9a8e9adf46/README.md)
 - [jCodeMunch README](https://github.com/jgravelle/jcodemunch-mcp/blob/5086bd562749f13fca91c1c21542a8321ec0ed6e/README.md) and [license](https://github.com/jgravelle/jcodemunch-mcp/blob/5086bd562749f13fca91c1c21542a8321ec0ed6e/LICENSE) (reviewed December 24, 2026)
-- [Memory Keeper README](https://github.com/mkreyman/mcp-memory-keeper/blob/4f33fb6e79fb787e555d06feb91c2c5a3de26df3/README.md)
-- [mem0 README](https://github.com/mem0ai/mem0/blob/989c7da0fc8e4df6342dbb8c448af9816d60d24c/README.md)
-- [Reference MCP memory server README](https://github.com/modelcontextprotocol/servers/blob/f46d9578190b476b3501923ea8977d899e8db2cb/src/memory/README.md)
+- [Memory Keeper README](https://github.com/mkreyman/mcp-memory-keeper/blob/f46d01e3e281475a0ed3a60bb1f32e870e6c2102/README.md)
+- [mem0 README](https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/README.md)
+- [Reference MCP memory server README](https://github.com/modelcontextprotocol/servers/blob/27190e142ff46b7795382ebdb54bff916d751726/src/memory/README.md)
 - [claude-code-memory README](https://github.com/ViralV00d00/claude-code-memory/blob/4ea2c484a07cee53c9c2abb2abcd0474fc2effc7/README.md)

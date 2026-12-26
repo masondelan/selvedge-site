@@ -123,7 +123,8 @@ export default defineConfig({
           items: [
             { label: "Selvedge vs. git blame", link: "/compare/git-blame/" },
             { label: "Instruction files and ADRs", link: "/compare/instructions-and-adrs/" },
-            { label: "Selvedge vs. AgentDiff & friends", link: "/compare/agent-tools/" },
+            { label: "Decision-memory tools", link: "/compare/decision-memory-tools/" },
+            { label: "Attribution and decision memory", link: "/compare/agent-tools/" },
             { label: "Codebase-memory servers", link: "/compare/codebase-memory-mcp-servers/" },
             { label: "Agent Trace interop", link: "/compare/agent-trace/" },
             ...compareItems,
