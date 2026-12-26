@@ -5,21 +5,21 @@ description: "Connect Selvedge to legacy Gemini CLI or try a manual Antigravity 
 structuredData:
   type: howto
   steps:
-    - name: "Install Selvedge"
-      text: "Install uv, then run uv tool install --upgrade selvedge to put the selvedge-server MCP command and the selvedge CLI on your PATH."
-    - name: "Add the MCP server to Gemini CLI"
+    - name: "Legacy Gemini CLI: Install Selvedge"
+      text: "Install uv, then run uv tool install --upgrade selvedge to put the selvedge-server MCP command and the selvedge CLI on your PATH. Work in a new disposable project with its own initialized database before changing project configuration or writing test decisions."
+    - name: "Legacy Gemini CLI: Add the MCP server to Gemini CLI"
       text: "Add the selvedge-server command as an MCP server in Gemini CLI (.gemini/settings.json in your project). selvedge setup can also write this for you."
-    - name: "Tell your agent to use it"
+    - name: "Legacy Gemini CLI: Tell your agent to use it"
       text: "Run selvedge prompt --install GEMINI.md to install instructions for log_change and prior_attempts."
-    - name: "Verify the connection"
-      text: "For legacy Gemini CLI, restart the client in the project. Run /mcp and confirm Selvedge's tools are available. Ask the agent to save a synthetic rejected approach using log_change and retrieve it using prior_attempts in a fresh session."
+    - name: "Legacy Gemini CLI: Verify the connection"
+      text: "For legacy Gemini CLI, first use a new disposable project and its own initialized database. Restart the client there, run /mcp and confirm Selvedge's tools are available. Ask the agent to save a synthetic rejected approach using log_change and retrieve it using prior_attempts in a fresh session. Do not put test records into real project history."
 ---
 
 Selvedge works with any compatible agent. This page covers one optional client integration; see [general MCP and CLI setup](/start/quickstart/#other-compatible-agents) for other agents.
 
 **Which Google client do you use?** [Google’s May 19, 2026 announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) said free individual, Google AI Pro and Ultra requests would stop being served by Gemini CLI on June 18; Standard and Enterprise Code Assist licenses and paid API keys would retain access during the transition. Some older Gemini CLI docs still describe consumer authentication. Check the [current Gemini CLI homepage](https://geminicli.com/) for access and migration rather than assuming that an account or subscription works in the legacy client.
 
-For supported legacy Gemini CLI accounts, run `selvedge setup --agent gemini` (0.3.12+) to write the MCP entry and GEMINI.md instructions. Selvedge stores explicitly recorded decisions and makes them available to subsequent sessions. If you use **Antigravity CLI**, skip the legacy configuration and setup wizard and follow the [manual configuration](#antigravity-cli-manual-configuration) below instead.
+For supported legacy Gemini CLI accounts, first follow the [quickstart](/start/quickstart/) in a new disposable project with its own initialized database. In that project, run `selvedge setup --agent gemini` (0.3.12+) to write the MCP entry and GEMINI.md instructions. Selvedge stores explicitly recorded decisions and makes them available to subsequent sessions. If you use **Antigravity CLI**, skip the legacy configuration and setup wizard and follow the [manual configuration](#antigravity-cli-manual-configuration) below instead.
 
 ## Before you start
 
@@ -69,9 +69,11 @@ Prefer not to touch config files? `selvedge setup` detects Gemini CLI and writes
 }
 ```
 
-In the trusted project, add this entry to `.agents/mcp_config.json` (merge it into any existing `mcpServers`, rather than replacing the file). Replace `cwd` with the absolute path of your project and `SELVEDGE_DB` with the actual absolute path of the existing decision database reported by `selvedge doctor` in that project. Confirm it is the intended database, not an unintended global fallback, and keep a backup. Do not use the example paths literally or commit machine-specific paths or private records. See [database path rules](/reference/configuration/#db-path-resolution). The example pins Selvedge 0.3.21; see [releases](https://github.com/masondelan/selvedge/releases) before changing versions.
+First test this in a new disposable project, not a live checkout. With uv installed, change into the disposable directory, run `uvx --from selvedge==0.3.21 selvedge init`, then `uvx --from selvedge==0.3.21 selvedge doctor`. Add this entry to that project’s `.agents/mcp_config.json` (merge into any existing `mcpServers`, rather than replacing the file). Replace `cwd` with its absolute directory path and `SELVEDGE_DB` with the actual absolute database path reported by doctor; confirm it is the new disposable database, not a global fallback. Do not use the example paths literally or commit machine-specific paths or private records. See [database path rules](/reference/configuration/#db-path-resolution). This example pins Selvedge 0.3.21; see [releases](https://github.com/masondelan/selvedge/releases) before changing versions.
 
-Google documents [workspace MCP configuration, local stdio and approval prompts](https://antigravity.google/docs/mcp/?tab=cli) and [migration details](https://antigravity.google/docs/cli/gcli-migration/). This is a documentation-based manual example, not a verified Antigravity activation or a Selvedge native hook integration. `selvedge setup --agent gemini` writes legacy Gemini CLI settings; do not use it to set up Antigravity. Install the prompt block below into `GEMINI.md`, open the trusted project in Antigravity CLI, inspect `/mcp`, approve only intended calls, and try saving a synthetic rejected decision and retrieving it in a fresh session. A successful lookup does not prove automatic use or enforcement.
+Google documents [workspace MCP configuration, local stdio and approval prompts](https://antigravity.google/docs/mcp/?tab=cli) and [migration details](https://antigravity.google/docs/cli/gcli-migration/). This is a documentation-based manual example, not a verified Antigravity activation or a Selvedge native hook integration. `selvedge setup --agent gemini` writes legacy Gemini CLI settings; do not use it to set up Antigravity. In the disposable project, run `uvx --from selvedge==0.3.21 selvedge prompt --install GEMINI.md`, open that trusted project in Antigravity CLI, inspect `/mcp`, approve only intended calls, and try saving a synthetic rejected decision and retrieving it in a fresh session. A successful lookup does not prove automatic use or enforcement.
+
+For a real migration, separately back up the original project’s intended decision database, check release compatibility, and run `selvedge doctor` with the matching installed release before configuring the new client. Use the original project’s absolute `cwd` and the actual intended existing `SELVEDGE_DB` path, not the disposable example or an unintended global fallback. Review config and provider data handling before activation. If permitted, retrieve one known record in a fresh session first; do not write synthetic decisions into real history.
 
 A local Selvedge database does not make Antigravity offline. Retrieved records may be sent to its provider. Google’s [terms](https://antigravity.google/terms/) describe collection of interactions; review [telemetry and usage settings](https://antigravity.google/docs/settings/?tab=cli), including the option governing use of interactions for improvement, before sharing private data. Start with synthetic data.
 
@@ -87,7 +89,7 @@ It's also a copy-paste block on the site: [the Selvedge agent prompt block](/pro
 
 ## Verify
 
-For legacy Gemini CLI, restart the client in the project. Run `/mcp` and confirm Selvedge's tools are available. Ask the agent to save a synthetic rejected approach using `log_change` and retrieve it using `prior_attempts` in a fresh session.
+For legacy Gemini CLI, first use a new disposable project and its own initialized database. Restart the client there, run `/mcp` and confirm Selvedge's tools are available. Ask the agent to save a synthetic rejected approach using `log_change` and retrieve it using `prior_attempts` in a fresh session. Do not put test records into real project history.
 
 ## If it doesn't connect
 
