@@ -29,7 +29,7 @@ Save a decision while the context is available, then retrieve the recorded reaso
 - [Revisit a rejected approach](https://selvedge.sh/guides/revisit-a-rejected-approach/): tested CLI walkthrough.
 - [Instruction files and ADRs](https://selvedge.sh/compare/instructions-and-adrs/): choose a record format your team will maintain.
 - [Codex setup](https://selvedge.sh/mcp/codex/): MCP configuration and project instructions.
-- [Gemini CLI setup](https://selvedge.sh/mcp/gemini/): MCP configuration and project instructions.
+- [Gemini CLI and Antigravity CLI](https://selvedge.sh/mcp/gemini/): legacy account-access caveat, setup instructions, and manual (not native-tested) Antigravity stdio configuration.
 
 An empty query result means no qualifying record was found, not that the approach was never tried. MCP clients may send retrieved records to their model providers. Keep private records in a private destination.
 
