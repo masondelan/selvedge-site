@@ -36,9 +36,15 @@ args = ["--from", "selvedge", "selvedge-server"]`,
   },
   {
     slug: "gemini", name: "Gemini CLI",
-    description: "Connect Selvedge to Gemini CLI with project MCP settings and GEMINI.md instructions. Save and recall project decisions locally.",
-    blurb: "Run `selvedge setup --agent gemini` (0.3.12+) to write the MCP entry and GEMINI.md instructions. Selvedge stores the reasoning Gemini CLI records and makes it available to subsequent sessions.",
+    description: "Connect Selvedge to legacy Gemini CLI or try a manual Antigravity CLI stdio configuration. Save and recall recorded project decisions locally.",
+    blurb: "**Which Google client do you use?** [Google’s May 19, 2026 announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) said free individual, Google AI Pro and Ultra requests would stop being served by Gemini CLI on June 18; Standard and Enterprise Code Assist licenses and paid API keys would retain access during the transition. Some older Gemini CLI docs still describe consumer authentication. Check the [current Gemini CLI homepage](https://geminicli.com/) for access and migration rather than assuming that an account or subscription works in the legacy client.\n\nFor supported legacy Gemini CLI accounts, run `selvedge setup --agent gemini` (0.3.12+) to write the MCP entry and GEMINI.md instructions. Selvedge stores explicitly recorded decisions and makes them available to subsequent sessions. If you use **Antigravity CLI**, skip the legacy configuration and setup wizard and follow the [manual configuration](#antigravity-cli-manual-configuration) below instead.",
     oneClick: null, autoDetect: true,
+    altInstall: {
+      title: "Antigravity CLI (manual configuration)",
+      lang: "json",
+      snippet: "{\n  \"mcpServers\": {\n    \"selvedge\": {\n      \"command\": \"uvx\",\n      \"args\": [\n        \"--from\",\n        \"selvedge==0.3.21\",\n        \"selvedge-server\"\n      ],\n      \"cwd\": \"/absolute/path/to/your-project\",\n      \"env\": {\n        \"SELVEDGE_DB\": \"/absolute/path/to/your-project/.selvedge/selvedge.db\"\n      }\n    }\n  }\n}",
+      note: "In the trusted project, add this entry to `.agents/mcp_config.json` (merge it into any existing `mcpServers`, rather than replacing the file). Replace `cwd` with the absolute path of your project and `SELVEDGE_DB` with the actual absolute path of the existing decision database reported by `selvedge doctor` in that project. Confirm it is the intended database, not an unintended global fallback, and keep a backup. Do not use the example paths literally or commit machine-specific paths or private records. See [database path rules](/reference/configuration/#db-path-resolution). The example pins Selvedge 0.3.21; see [releases](https://github.com/masondelan/selvedge/releases) before changing versions.\n\nGoogle documents [workspace MCP configuration, local stdio and approval prompts](https://antigravity.google/docs/mcp/?tab=cli) and [migration details](https://antigravity.google/docs/cli/gcli-migration/). This is a documentation-based manual example, not a verified Antigravity activation or a Selvedge native hook integration. `selvedge setup --agent gemini` writes legacy Gemini CLI settings; do not use it to set up Antigravity. Install the prompt block below into `GEMINI.md`, open the trusted project in Antigravity CLI, inspect `/mcp`, approve only intended calls, and try saving a synthetic rejected decision and retrieving it in a fresh session. A successful lookup does not prove automatic use or enforcement.\n\nA local Selvedge database does not make Antigravity offline. Retrieved records may be sent to its provider. Google’s [terms](https://antigravity.google/terms/) describe collection of interactions; review [telemetry and usage settings](https://antigravity.google/docs/settings/?tab=cli), including the option governing use of interactions for improvement, before sharing private data. Start with synthetic data.",
+    },
     configPath: "`.gemini/settings.json` in your project",
     configLang: "json",
     configSnippet: `{
@@ -49,8 +55,8 @@ args = ["--from", "selvedge", "selvedge-server"]`,
     }
   }
 }`,
-    verify: "Restart Gemini CLI in the project. Run `/mcp` and confirm Selvedge's tools are available. Ask the agent to save a real rejected approach using `log_change` and retrieve it using `prior_attempts` in a new session.",
-    gotcha: "The agent must be able to find `uvx` (manual config) or `selvedge-server` (wizard setup). Approve the server if prompted. Setup writes GEMINI.md so the agent knows when to use Selvedge; as of 0.3.15 it also offers native BeforeTool, SessionStart and PreCompress hooks. Review them in project settings.",
+    verify: "For legacy Gemini CLI, restart the client in the project. Run `/mcp` and confirm Selvedge's tools are available. Ask the agent to save a synthetic rejected approach using `log_change` and retrieve it using `prior_attempts` in a fresh session.",
+    gotcha: "For legacy Gemini CLI, the agent must be able to find `uvx` (manual config) or `selvedge-server` (wizard setup). Review and approve the intended server if prompted. Legacy setup writes GEMINI.md so the agent knows when to use Selvedge; as of 0.3.15 it also offers native BeforeTool, SessionStart and PreCompress hooks. Review them in project settings. These are not Antigravity hooks.",
     docsUrl: "https://geminicli.com/docs/tools/mcp-server/",
   },
   {
