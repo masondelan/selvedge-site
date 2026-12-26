@@ -1,7 +1,7 @@
 ---
 title: Decision memory and AI coding tools, compared
 description: A sourced comparison of coding-agent decision history, memory, trace capture, architecture governance and review tools, with a practical test for choosing between them.
-lastUpdated: 2026-12-25
+lastUpdated: 2026-12-26
 structuredData:
   type: techarticle
 ---
@@ -10,7 +10,7 @@ Coding agents and teams have more than one kind of memory to preserve: the code 
 
 The useful question is not which tool has the most features. It is **which record must survive a handoff, and what evidence will you need before trusting it?**
 
-We maintain Selvedge. This is a documentation- and source-based comparison reviewed December 24 Pacific time (December 25, 2026 UTC), using the specific [source snapshots below](#sources-and-scope). It is not an independent benchmark, a security audit, or a claim that one product is uniquely capable. Product features overlap, and availability may depend on a client, configuration, or plan.
+We maintain Selvedge. This is a documentation- and source-based comparison reviewed December 24 Pacific time (December 25, 2026 UTC; Second Brain added December 26), using the specific [source snapshots below](#sources-and-scope). It is not an independent benchmark, a security audit, or a claim that one product is uniquely capable. Product features overlap, and availability may depend on a client, configuration, or plan.
 
 ## Where Selvedge fits today
 
@@ -36,6 +36,7 @@ For the exact released scope, see [0.3.21](https://github.com/masondelan/selvedg
 | **[AsDecided](https://github.com/asdecided/core/blob/afc99a024535b068cbbae3f61387f20c67f592e0/docs/federation.md)** | Apache-2.0; typed Markdown decisions, deterministic local validation, read-only MCP and a gate, plus exact content pins for inherited decision corpora with multiple parents, source-qualified overrides and conflict handling. | Different repositories or teams need reviewed decisions with explicit authority and inheritance. Federation and integrity of pinned sources address concerns beyond a single history database. |
 | **[Archgate v0.63.1](https://github.com/archgate/cli/blob/v0.63.1/README.md)** | Apache-2.0; repository-local ADRs paired with executable TypeScript rules, file/line/ADR findings, CI and precommit checks. | The team needs an architectural rule enforced by a deterministic test, not merely a retrieved explanation. Existing rules and their coverage matter. |
 | **[Graphiti v1.0.1](https://github.com/getzep/graphiti/blob/v1.0.1/README.md)** | Apache-2.0; temporal context graph with fact provenance, validity/invalidation and hybrid retrieval. Configured graph storage, LLM and embedding provider; local models are supported. | Information changes over time across multiple domains, and graph relationships or historical validity matter more than a compact project-specific decision log. |
+| **[Second Brain 4.2.6](https://github.com/rahilp/second-brain-cloudflare/blob/installer-v4.2.6/README.md)** | MIT; shared MCP memory on a self-hosted Cloudflare Worker. Stores decisions and general context, with point-in-time recall, retained replacement history, explicit memory links, projects and personal layers plus one shared team. The `brief` tool surfaces due items, open commitments and stale memories; Memory Explorer offers read-only browsing in supported MCP Apps clients. | You want decisions and general context available across tools and devices, with visual browsing and separate sharing scopes. Check Cloudflare service and authentication requirements; for code-review decisions test entity-specific rejections, supersession and reconsideration evidence. |
 | **[CodeRabbit](https://docs.coderabbit.ai/pr-reviews/review-instructions)** | PR review with repository/path instructions, knowledge-base learnings and configurable checks; review and blocking behavior depend on settings and plan. | You already review PRs and want repository conventions or automated review feedback at that stage. Inspect which learnings and checks are retained and how they affect later PRs. |
 | **[jCodeMunch](https://github.com/jgravelle/jcodemunch-mcp/blob/5086bd562749f13fca91c1c21542a8321ec0ed6e/README.md)** | Local indexed symbol retrieval, call hierarchy and change-impact queries; documented network opt-outs. Free non-commercial use; paid commercial license. | The agent first needs to understand a codebase's structure and fetch relevant source. A code index and a decision log can complement each other. |
 | **[projmem](https://github.com/m4ll0k/projmem/blob/b3ae44a126ef63929a8a8289128ec61eaa677251/README.md)** (m4ll0k; distinct from PROJECTMEM) | Local SQLite/tree-sitter, drift-aware typed and machine-checkable claims, live checks, selected Claude Code hook denial and advisory behavior elsewhere; PolyForm Noncommercial license (commercial licensing separate). | You want claims tested against code and an explicit hook to intervene in supported situations. Verify client coverage and the license for your use. |
@@ -53,7 +54,7 @@ For more source-navigation/session-memory products, see [codebase memory MCP ser
 | Recover sessions, receipts and an agent's working context | Entire CLI/Brain, Origin and other session/attribution tools. |
 | Revalidate architecture or claims, or enforce an applicable rule | Archgate, projmem and configured PR checks. |
 | Retrieve symbol source, impact and relationships | jCodeMunch, OpenLore, codebase-memory-mcp and Repowise. |
-| Store changing general facts and relationships across agents | Graphiti and other general-memory systems. |
+| Store changing general facts and relationships across agents | Graphiti, Second Brain and other general-memory systems; compare historical recall, storage and sharing boundaries. |
 
 Check what is actually stored and what the next agent actually reads. Do not infer participation from an installed MCP server, a configured hook, a successful import or a retrieved record alone.
 
@@ -86,6 +87,7 @@ These source snapshots are linked to the claims above. Pinned commits or tagged 
 - AsDecided: [pinned README](https://github.com/asdecided/core/blob/afc99a024535b068cbbae3f61387f20c67f592e0/README.md), [federation](https://github.com/asdecided/core/blob/afc99a024535b068cbbae3f61387f20c67f592e0/docs/federation.md). This is a main-branch snapshot; not a version equivalence claim.
 - Archgate: [v0.63.1 README](https://github.com/archgate/cli/blob/v0.63.1/README.md).
 - Graphiti: [v1.0.1 README](https://github.com/getzep/graphiti/blob/v1.0.1/README.md).
+- Second Brain: [4.2.6 release](https://github.com/rahilp/second-brain-cloudflare/releases/tag/installer-v4.2.6), [tagged README](https://github.com/rahilp/second-brain-cloudflare/blob/installer-v4.2.6/README.md), [changelog](https://github.com/rahilp/second-brain-cloudflare/blob/installer-v4.2.6/CHANGELOG.md), [license](https://github.com/rahilp/second-brain-cloudflare/blob/installer-v4.2.6/LICENSE) (reviewed December 26, 2026).
 - CodeRabbit: [review instructions](https://docs.coderabbit.ai/pr-reviews/review-instructions), [learnings](https://docs.coderabbit.ai/knowledge-base/learnings), [knowledge base](https://docs.coderabbit.ai/knowledge-base/index); living documentation reviewed December 24 Pacific time.
 - jCodeMunch: [pinned README](https://github.com/jgravelle/jcodemunch-mcp/blob/5086bd562749f13fca91c1c21542a8321ec0ed6e/README.md), [license](https://github.com/jgravelle/jcodemunch-mcp/blob/5086bd562749f13fca91c1c21542a8321ec0ed6e/LICENSE).
 - projmem: [pinned README](https://github.com/m4ll0k/projmem/blob/b3ae44a126ef63929a8a8289128ec61eaa677251/README.md), [license](https://github.com/m4ll0k/projmem/blob/b3ae44a126ef63929a8a8289128ec61eaa677251/LICENSE).
