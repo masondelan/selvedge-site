@@ -1,6 +1,7 @@
 ---
 title: What is Selvedge?
 description: Local decision history for AI coding agents. Save the reasons, rejected approaches and conditions for revisiting them across sessions.
+lastUpdated: 2026-12-26
 ---
 
 Selvedge is a local MCP server and CLI that gives compatible AI agents persistent
@@ -13,6 +14,11 @@ provider. Connect through local stdio MCP, the protocol agents use to call
 tools, or through the CLI if your agent has shell access. Selvedge records what
 you or your agent explicitly save; project instructions help the agent know
 when to use it. [Connect your agent](/start/quickstart/#connect-your-agent).
+
+Selvedge's published [official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.masondelan%2Fselvedge/versions/latest)
+identifies the server as `io.github.masondelan/selvedge` and describes its local
+stdio package configuration. The listing is package metadata, not certification
+of client activation or automatic enforcement.
 
 ## The problem it solves
 

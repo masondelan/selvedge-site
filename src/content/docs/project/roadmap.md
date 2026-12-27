@@ -1,14 +1,24 @@
 ---
 title: Roadmap
-description: Selvedge release history, the next validation and remote-access priorities, and the work still under consideration.
+description: Selvedge's released decision-memory capabilities, current experiments and proposed direction for decision continuity across agents, tools and stacks.
+lastUpdated: 2026-12-26
 ---
 
-**Planning baseline: October 1, 2026.** For current shipped changes, see
-[What's New](/project/changelog/).
+**Planning update: December 26, 2026 (Pacific time).** This updates the October 1
+baseline without retiring the earlier architecture proposals. For released
+behavior, see [What's New](/project/changelog/); for dated evidence and
+experiments, follow the [engineering journal](/journal/).
 
-Selvedge's next work is to validate the decision-memory workflow in more real
-clients and projects, and design authenticated access for remote agents.
-Unfinished work below has no promised release date or version. The
+The long-term direction is **decision continuity across agents, tools and stacks**.
+When a team changes coding agents or migrates software, the reasons behind its
+decisions, rejected alternatives and constraints should remain inspectable.
+The goal is to identify which decisions still apply, which need fresh evidence
+and which cannot transfer. Selvedge records and retrieves stated decisions today;
+automatic cross-stack entity mapping and migration validation are research
+questions, not released capabilities.
+
+We prioritize a lightweight local core, explicit provenance and independently
+checked outcomes. Work below has no promised release date or version. The
 [architecture plan](https://github.com/masondelan/selvedge/blob/main/docs/architecture.md)
 keeps the detailed designs, dependencies and acceptance criteria.
 
@@ -40,6 +50,47 @@ pilot (v0.3.15). SQLite and the eight-tool MCP surface remain in place.
 See [What's New](/project/changelog/) for the full release history.
 
 ## Next priorities
+
+### Decision continuity across changing software
+
+**Proposed direction, not a shipped migration tool.** The released
+[Agent Trace transfer contract](/compare/agent-trace/) covers complete,
+unambiguous native trails entering disjoint receiver history. It does not map
+old entities to new systems, prove that the original explanation is accurate,
+or establish that a migrated constraint remains valid. Explore explicit
+transfer mapping and revalidation receipts, with fair same-facts decision-file
+comparators and evidence gaps visible to a human reviewer.
+
+### Make the record easier to inspect
+
+**Proposed: local Decision Explorer.** [Research issue #122](https://github.com/masondelan/selvedge/issues/122)
+describes an opt-in, local view from an explicitly selected repository or
+scoped decision snapshot. The first slice would link recorded decisions,
+rejected alternatives and revisions in a searchable list and woven timeline.
+It would distinguish empty history from incomplete or failed reads, show scope
+and evidence gaps, and never silently open a different project's database.
+Keyboard and mobile interaction, isolation and a same-facts list comparator
+are acceptance gates. A visual prototype is not a released product.
+
+### Keep MCP setup and retrieval lightweight
+
+**Experiments, not shipped as of this update.** Two draft engineering changes
+are being evaluated separately:
+
+- [Compact tool descriptions (#119)](https://github.com/masondelan/selvedge/pull/119)
+  preserves the eight advertised tool contracts while measuring static
+  definition footprint. See the reproducible
+  [MCP context overhead note](/journal/measure-mcp-context-overhead/).
+  Smaller metadata is not a measurement of billed model usage, agent correctness
+  or actual latency.
+- [Prior-attempt retrieval indexing (#121)](https://github.com/masondelan/selvedge/pull/121)
+  tests a faster lookup strategy against frozen baseline outputs and unusual
+  histories. Release is not implied; real product latency and behavior require
+  validation.
+
+Neither draft proposes a new runtime dependency or schema migration. The
+local [Decision Lab](/guides/evaluate-decision-memory/) remains a way to
+evaluate application of recorded decisions independently of a successful lookup.
 
 ### Verify hooks in real clients
 
