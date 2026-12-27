@@ -47,18 +47,24 @@ uses a lockfile, update the requirement and regenerate the lockfile with the
 same package manager. Back up your SQLite database before upgrading if you may
 need to roll back; applicable migrations run on first use.
 
+At the 0.3.22 release, the [npm shim](https://www.npmjs.com/package/selvedge-mcp)
+was still at 0.3.18. To obtain the current Python release directly, use
+`python -m pip install --upgrade selvedge==0.3.22` in your intended environment
+or the explicit uvx launcher below. Check the actual package version rather
+than assuming all publication channels are synchronized.
+
 ### MCP clients using `uvx`
 
 `uvx` and a persistent `uv tool install` use separate environments. If your
 client launches `uvx --from selvedge selvedge-server`, its package resolves
-independently of the installed CLI. To select v0.3.21 explicitly:
+independently of the installed CLI. To select v0.3.22 explicitly:
 
 ```bash
-uvx --from 'selvedge==0.3.21' selvedge-server
+uvx --from 'selvedge==0.3.22' selvedge-server
 ```
 
 For a client config with separate command and arguments, use command `uvx`
-with arguments `["--from", "selvedge==0.3.21", "selvedge-server"]`. Keep the
+with arguments `["--from", "selvedge==0.3.22", "selvedge-server"]`. Keep the
 existing working directory and database path, then restart your client. Plain
 `uvx selvedge` starts the CLI, not the MCP server.
 See [Quickstart](/start/quickstart/) for setup.
@@ -110,15 +116,15 @@ anything regressed in the upgrade, `doctor` is the fastest way to find it.
 database. It does not prove that your actual client invoked a tool; check that
 in the client after restarting.
 
-## Compatibility for v0.3.21
+## Compatibility for v0.3.22
 
-Selvedge v0.3.21 retains the MCP SDK requirement introduced in v0.3.20: `>=1.21.1,<2.0.0`. Update any separate SDK pin
+Selvedge v0.3.22 retains the MCP SDK requirement introduced in v0.3.20: `>=1.21.1,<2.0.0`. Update any separate SDK pin
 below 1.21.1 before upgrading. Default prior-attempt recall still returns a
 list; the advertised MCP output schema now also allows an object for opt-in
 `report-v1`. If you generate client types from that schema, regenerate and
-validate them. See the [recall output contract](https://github.com/masondelan/selvedge/blob/v0.3.21/docs/recall-output.md).
+validate them. See the [recall output contract](https://github.com/masondelan/selvedge/blob/v0.3.22/docs/recall-output.md).
 
-No new runtime dependency or schema migration in v0.3.21. For Agent Trace
+No new runtime dependency or schema migration in v0.3.22. The dense prior-attempt lookup keeps the existing output contracts; see the [release note](/journal/release-0-3-22-dense-recall/). For Agent Trace
 transfers, export fresh records using the upgraded version where possible;
 older exports cannot be assumed to contain the restored decision fields and
 link identities. Use a separate receiving store or disjoint history and inspect

@@ -24,6 +24,10 @@ keeps the detailed designs, dependencies and acceptance criteria.
 
 ## Shipped
 
+[v0.3.22](https://github.com/masondelan/selvedge/releases/tag/v0.3.22) improves dense prior-attempt
+retrieval without adding runtime dependencies or migrations. Its matched
+synthetic benchmark and limitations are in the [engineering release note](/journal/release-0-3-22-dense-recall/).
+
 v0.3.21 improves scoped Agent Trace decision-state preservation and validation.
 See [the release highlights](/project/changelog/#v0321--2026-12-24) for the exact scope.
 
@@ -74,8 +78,8 @@ are acceptance gates. A visual prototype is not a released product.
 
 ### Keep MCP setup and retrieval lightweight
 
-**Experiments, not shipped as of this update.** Two draft engineering changes
-are being evaluated separately:
+**Ongoing experiment and shipped work.** Two engineering directions remain
+separate:
 
 - [Compact tool descriptions (#119)](https://github.com/masondelan/selvedge/pull/119)
   preserves the eight advertised tool contracts while measuring static
@@ -84,11 +88,12 @@ are being evaluated separately:
   Smaller metadata is not a measurement of billed model usage, agent correctness
   or actual latency.
 - [Prior-attempt retrieval indexing (#121)](https://github.com/masondelan/selvedge/pull/121)
-  tests a faster lookup strategy against frozen baseline outputs and unusual
-  histories. Release is not implied; real product latency and behavior require
-  validation.
+  shipped in v0.3.22 after synthetic matched comparisons. The
+  [release note](/journal/release-0-3-22-dense-recall/) reports the measurements and boundaries; it
+  does not establish production latency or model-token savings.
 
-Neither draft proposes a new runtime dependency or schema migration. The
+The shipped retrieval change adds no runtime dependency or schema migration;
+the separate compression draft is not shipped. The
 local [Decision Lab](/guides/evaluate-decision-memory/) remains a way to
 evaluate application of recorded decisions independently of a successful lookup.
 

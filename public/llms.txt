@@ -36,11 +36,14 @@ An empty query result means no qualifying record was found, not that the approac
 ## Engineering journal
 
 - [Engineering journal](https://selvedge.sh/journal/): dated, evidence-linked notes on shipped capabilities, experiments, and proposals; not a release feed or promised roadmap.
+- [0.3.22: faster dense recall](https://selvedge.sh/journal/release-0-3-22-dense-recall/): released local retrieval change, benchmark methods, limits and install-channel status.
 - [How much context do MCP tools advertise?](https://selvedge.sh/journal/measure-mcp-context-overhead/): reproduce the tagged 0.3.21 manifest measurement (22,432 compact UTF-8 JSON bytes across eight definitions). Metadata size is not billed model tokens, wire cost, or measured latency.
 
 ## Releases and compatibility
 
 See [GitHub Releases](https://github.com/masondelan/selvedge/releases/latest) for the current release and the [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.masondelan%2Fselvedge/versions/latest) for the published stdio configuration.
+
+The current Python release is [0.3.22](https://pypi.org/project/selvedge/0.3.22/) ([GitHub release](https://github.com/masondelan/selvedge/releases/tag/v0.3.22)). It improves dense prior-attempt retrieval while preserving existing CLI/MCP outputs; matched synthetic Python 3.12 CI warm stdio p95 (30 samples/arm) changed from 55.899 to 16.804 ms at 1,000 events and 4,029.351 to 106.794 ms at 10,000. These are not production latency or model-token claims. Narrow Agent Trace diagnostic and SDK validation-warning fixes also shipped; no new runtime dependencies or migrations. At release, npm remained 0.3.18; use the Python package or pinned uvx. See the [engineering release note](https://selvedge.sh/journal/release-0-3-22-dense-recall/).
 
 v0.3.21 preserves `revisit_after`, `expires_when`, `constraint` and `stale_when`
 in native ordinary/collapsed Agent Trace export/import. Complete, unambiguous

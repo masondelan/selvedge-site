@@ -8,6 +8,29 @@ the current release and [`CHANGELOG.md`](https://github.com/masondelan/selvedge/
 for the complete history. This page collects selected highlights. See
 [Upgrading Selvedge](/upgrade/) for install and compatibility steps.
 
+## v0.3.22 — 2026-12-27
+
+**Quicker retrieval in dense prior-attempt histories.** The existing local
+lookup now indexes candidate matches on dense paths within its read snapshot.
+The established result and report formats stay unchanged. In a matched
+synthetic Python 3.12 CI benchmark (30 warm stdio samples per arm), p95 dropped
+from 55.899 to 16.804 ms at 1,000 events and from 4,029.351 to 106.794 ms
+at 10,000 events. The 100-event warm p95 increased 0.46%, within the
+predeclared 10% guard. These timings are workload-specific, not production
+latency or model usage claims. See the [benchmark record](https://github.com/masondelan/selvedge/pull/124) and
+[engineering release note](/journal/release-0-3-22-dense-recall/).
+
+Agent Trace import now distinguishes missing from ambiguous supersession
+targets without changing atomic rejection of invalid trails. The MCP SDK 1.x
+server filters one identified malformed-request validation warning; other
+logs and privacy risks remain outside this narrow change. No new runtime
+dependencies, database migrations or MCP tools.
+
+Published on [PyPI](https://pypi.org/project/selvedge/0.3.22/), [GitHub](https://github.com/masondelan/selvedge/releases/tag/v0.3.22)
+and the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.masondelan%2Fselvedge/versions/latest). At release, the npm shim
+remained at 0.3.18; use the Python package to obtain 0.3.22.
+See [Upgrading Selvedge](/upgrade/) for pinned launchers.
+
 ## v0.3.21 — 2026-12-24
 
 **Preserve more decision state during Agent Trace transfers.** Ordinary and

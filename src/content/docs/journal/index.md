@@ -17,7 +17,15 @@ more useful and portable without making the local core heavier.
 exists for a candidate, but it is not released. **Proposed** means the first
 implementation or acceptance test is still ahead of us.
 
-## December 26, 2026
+## December 26, 2026 (Pacific time)
+
+### Shipped · [Faster recall in Selvedge 0.3.22](/journal/release-0-3-22-dense-recall/)
+
+Dense decision histories now use indexed prior-attempt matching. A matched
+synthetic CI benchmark measured lower warm stdio p95 at 1,000 and 10,000
+events with unchanged checked outputs. This is released on PyPI, GitHub and
+the official MCP Registry; see the [release note](/journal/release-0-3-22-dense-recall/) for actual
+numbers, small-history guards and distribution limits.
 
 ### Experiment · [How much context do MCP tools advertise?](/journal/measure-mcp-context-overhead/)
 
@@ -28,13 +36,13 @@ contracts; the effect on real agent behavior is still being evaluated.
 
 [Read the measurement and reproduce it with Python.](/journal/measure-mcp-context-overhead/)
 
-### Experiment · Faster recall of prior attempts
+### Experiment · The prior-attempt lookup that became 0.3.22
 
-A long decision history should remain useful, rather than slow the next edit.
 [Indexed retrieval (PR #121)](https://github.com/masondelan/selvedge/pull/121)
-proposes reducing repeated searches through dense histories while preserving the
-same results. The next gate is exact behavior and end-to-end latency comparison.
-There is no shipped speed improvement to report yet.
+was initially held for behavior and latency checks. A follow-up matched
+[benchmark (#124)](https://github.com/masondelan/selvedge/pull/124) passed its small-history guard and preserved
+checked outputs. The approach subsequently shipped in 0.3.22; read the
+[release note](/journal/release-0-3-22-dense-recall/) for the evidence and its boundaries.
 
 ### Proposed · Open a project’s decision history
 
