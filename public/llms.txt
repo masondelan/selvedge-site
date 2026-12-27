@@ -33,6 +33,11 @@ Save a decision while the context is available, then retrieve the recorded reaso
 
 An empty query result means no qualifying record was found, not that the approach was never tried. MCP clients may send retrieved records to their model providers. Keep private records in a private destination.
 
+## Engineering journal
+
+- [Engineering journal](https://selvedge.sh/journal/): dated, evidence-linked notes on shipped capabilities, experiments, and proposals; not a release feed or promised roadmap.
+- [How much context do MCP tools advertise?](https://selvedge.sh/journal/measure-mcp-context-overhead/): reproduce the tagged 0.3.21 manifest measurement (22,432 compact UTF-8 JSON bytes across eight definitions). Metadata size is not billed model tokens, wire cost, or measured latency.
+
 ## Releases and compatibility
 
 See [GitHub Releases](https://github.com/masondelan/selvedge/releases/latest) for the current release and the [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.masondelan%2Fselvedge/versions/latest) for the published stdio configuration.

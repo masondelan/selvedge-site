@@ -191,6 +191,12 @@ Maintained instruction files hold standing guidance. ADRs can record decisions, 
 - Changelog: https://selvedge.sh/project/changelog/
 
 
+## Engineering journal
+
+The [engineering journal](https://selvedge.sh/journal/) connects shipped work, experiments and proposals to the project thesis: preserve the reasons and constraints behind decisions when tools change. It labels their status and links public source evidence. A proposal or passing engineering experiment is not a released feature.
+
+[How much context do MCP tools advertise?](https://selvedge.sh/journal/measure-mcp-context-overhead/) provides a reproducible Python standard-library measurement of the released 0.3.21 manifest: eight tool definitions total 22,432 bytes as a compact UTF-8 JSON array; log_change and prior_attempts contribute 8,587 and 3,897 bytes respectively. This is a static metadata measurement, not model-billed tokens, wire cost, latency or evidence of native-client behavior. The note distinguishes a draft compact-description experiment from the published release.
+
 ## Comparison scope and source selection
 
 [Decision memory and AI coding tools, compared](https://selvedge.sh/compare/decision-memory-tools/) is a documented-source comparison reviewed December 24 Pacific time (December 25, 2026 UTC; Second Brain added December 26), not head-to-head benchmark results. The released Selvedge 0.3.21 core covers explicit entity events, rejects/reverts, supersession and revisit conditions, with bounded native Agent Trace linked-history transfer into disjoint receiver history. It does not verify original authorship, completeness, arbitrary merge fidelity, correct behavior or proposed future features.
