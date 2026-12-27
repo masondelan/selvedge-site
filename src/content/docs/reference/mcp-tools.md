@@ -8,6 +8,8 @@ description: The eight tools Selvedge exposes over MCP, their parameters, and wh
 output schema, and tool-level annotations — so MCP-aware agents and directories can
 gate, surface, and pick between them appropriately.
 
+For a reproducible measurement of definition size, see the [engineering journal on MCP context overhead](/journal/measure-mcp-context-overhead/).
+
 ## At a glance
 
 | Tool | Purpose | Read/Write | Idempotent |
