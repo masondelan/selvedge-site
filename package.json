@@ -11,7 +11,7 @@
     "test": "node --test scripts/*.test.mjs",
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "npm test && node scripts/sync-llms.mjs --check && astro build && node scripts/update-sitemap.mjs && node scripts/check-site.mjs",
+    "build": "node scripts/write-build-receipt.mjs --clear && npm test && node scripts/sync-llms.mjs --check && astro build && node scripts/update-sitemap.mjs && node scripts/check-site.mjs && node scripts/write-build-receipt.mjs",
     "sync:llms": "node scripts/sync-llms.mjs",
     "gen:og": "node scripts/gen-og.mjs",
     "gen:icons": "node scripts/gen-favicons.mjs",
