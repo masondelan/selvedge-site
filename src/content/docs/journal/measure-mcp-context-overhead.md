@@ -4,7 +4,7 @@ description: Reproduce the Selvedge 0.3.21 tool-schema byte baseline, distinguis
 lastUpdated: 2026-12-26
 ---
 
-Published December 26, 2026 · **Experiment** · Selvedge engineering journal
+Research note · December 26, 2026 · **Experiment** · Selvedge engineering journal
 
 An agent needs to know what a tool does before deciding when to use it. That
 means useful instructions, names, inputs, and sometimes output schemas. It also
@@ -53,7 +53,7 @@ billing differ. A smaller file does not automatically mean a cheaper session.
 
 A [description-only candidate (PR #119)](https://github.com/masondelan/selvedge/pull/119)
 keeps the eight tools, input and output field contracts and annotations while
-shortening descriptions. In the current draft, the compact canonical tool-list
+shortening descriptions. At draft head `d085083`, the compact canonical tool-list
 measurement is 18,085 bytes against the same 22,432-byte baseline (about 19%
 smaller). The [December 26 CI run](https://github.com/masondelan/selvedge/actions/runs/52045383310)
 passed all 13 jobs.

@@ -47,14 +47,14 @@ The proposed first slice is an offline read-only view, not a new hosted service.
 It must distinguish a missing history from an empty one; Git alone cannot
 recover a decision's reasoning. This is a research milestone, not a released UI.
 
-## December 23, 2026
+## December 23, 2026 (Pacific time)
 
 ### Shipped · Decision portability in 0.3.21
 
 The [0.3.21 release](https://github.com/masondelan/selvedge/releases/tag/v0.3.21)
 preserves explicit links and timing for complete, unambiguous native decision
-trails imported into disjoint receiver history. It also preserves revisit
-conditions in ordinary and collapsed Agent Trace transfer. Malformed or
+trails imported into disjoint receiver history. It also preserves `revisit_after`, `expires_when`, `constraint`, and
+`stale_when` in native ordinary and session-collapsed Agent Trace round trips. Malformed or
 overlapping linked trails are rejected rather than silently reinterpreted.
 
 That is a narrower guarantee than moving arbitrary histories or knowing whether
