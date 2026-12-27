@@ -131,6 +131,13 @@ export default defineConfig({
           ],
         },
         {
+          label: "Journal",
+          items: [
+            { label: "Engineering journal", link: "/journal/" },
+            { label: "Measure MCP context overhead", link: "/journal/measure-mcp-context-overhead/" },
+          ],
+        },
+        {
           label: "Project",
           items: [
             { label: "What's new", link: "/project/changelog/" },
