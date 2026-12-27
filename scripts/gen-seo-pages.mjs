@@ -44,7 +44,7 @@ function clientSteps(c) {
   return [
     {
       name: "Install Selvedge",
-      text: "Install uv, then run uv tool install --upgrade selvedge to put the selvedge-server MCP command and the selvedge CLI on your PATH.",
+      text: "Install uv, then run uv tool install --upgrade selvedge to put the selvedge-server MCP command and the selvedge CLI on your PATH." + (c.howToInstallNote ?? ""),
     },
     { name: `Add the MCP server to ${c.name}`, text: plain(add) },
     {
@@ -52,7 +52,7 @@ function clientSteps(c) {
       text: `Run selvedge prompt --install ${promptFiles[c.slug]} to install instructions for log_change and prior_attempts.`,
     },
     { name: "Verify the connection", text: plain(c.verify) },
-  ];
+  ].map((step) => c.howToScope ? { ...step, name: `${c.howToScope}: ${step.name}` } : step);
 }
 
 function clientPage(c) {
