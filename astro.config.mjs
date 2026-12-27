@@ -134,6 +134,7 @@ export default defineConfig({
           label: "Journal",
           items: [
             { label: "Engineering journal", link: "/journal/" },
+            { label: "0.3.22: faster dense recall", link: "/journal/release-0-3-22-dense-recall/" },
             { label: "Measure MCP context overhead", link: "/journal/measure-mcp-context-overhead/" },
           ],
         },

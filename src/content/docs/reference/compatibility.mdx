@@ -1,7 +1,7 @@
 ---
 title: Selvedge compatibility and capabilities
 description: Check Selvedge agent setup, MCP and CLI support, native lifecycle hooks, local storage, and the limits of recorded decision memory.
-lastUpdated: 2026-12-24
+lastUpdated: 2026-12-26
 ---
 import AgentCompatibility from '../../../components/AgentCompatibility.astro';
 import { product } from '../../../data/product.mjs';
@@ -52,6 +52,10 @@ transfers and preserves explicit supersession targets and per-event times for
 complete, unambiguous trails into disjoint receiver history. It rejects
 malformed or overlapping linked trails atomically. See the
 [scope and limitations](/compare/agent-trace/).
+
+v0.3.22 improves dense prior-attempt retrieval without changing tool inventory
+or CLI/MCP output contracts. See the [release note](/journal/release-0-3-22-dense-recall/) for the
+synthetic benchmark and limits.
 
 ## When Selvedge is useful
 
