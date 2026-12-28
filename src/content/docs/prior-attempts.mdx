@@ -47,7 +47,7 @@ selvedge init
 selvedge doctor
 ```
 
-Check the `Database path` row in `doctor` before recording: confirm it points to the intended database, normally your project's `.selvedge/selvedge.db`. An explicit `SELVEDGE_DB` environment variable takes precedence; otherwise Selvedge searches parent directories for an existing project database and falls back to `~/.selvedge/selvedge.db` if none is found. See [database path resolution](/reference/configuration/#db-path-resolution).
+Check the `Database path` row in `doctor` before recording: confirm it points to the intended database, normally your project's `.selvedge/selvedge.db`. An explicit `SELVEDGE_DB` environment variable takes precedence; otherwise Selvedge checks the current directory and its parents for an existing project database and falls back to `~/.selvedge/selvedge.db` if none is found. See [database path resolution](/reference/configuration/#db-path-resolution).
 
 If you only want a quick trial, `selvedge demo` saves and retrieves a sample rejection in a temporary database; it does not verify your own project history or your agent's setup.
 
