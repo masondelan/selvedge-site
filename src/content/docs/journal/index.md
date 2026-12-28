@@ -1,7 +1,7 @@
 ---
 title: Engineering journal
 description: Follow Selvedge's progress on lightweight MCP, local decision memory, and continuity across tools. Released results, experiments, and proposals are kept separate.
-lastUpdated: 2026-12-26
+lastUpdated: 2026-12-28
 ---
 
 ## Why keep a journal?
@@ -16,6 +16,24 @@ more useful and portable without making the local core heavier.
 **Shipped** means available in a released version. **Experiment** means evidence
 exists for a candidate, but it is not released. **Proposed** means the first
 implementation or acceptance test is still ahead of us.
+
+## December 28, 2026 (Pacific time)
+
+### Engineering note · [Fix the lab before measuring agent memory](/journal/decision-lab-safe-retry/)
+
+The Decision Lab now accepts the released 0.3.22 package and checks the
+executable before creating a new, exclusive run directory. Actual 0.3.21 and
+0.3.22 synthetic checks preserved all three decision facts and exact
+supersession over stdio. The untouched fixture still fails explicit TSV by
+design; this is compatibility evidence, not a model-behavior result.
+
+### External evidence · AddonAudit tests Selvedge 0.3.22
+
+The December 28 [AddonAudit report](https://addonaudit.com/addon/io-github-masondelan-selvedge/)
+records eight automated passes, an offline stdio handshake listing eight tools,
+and three no-argument read-only calls without errors. Read the [scope and
+limitations](/journal/release-0-3-22-dense-recall/#external-smoke-test-evidence-december-28-2026).
+This is not a security certification or evidence of agent adoption.
 
 ## December 26, 2026 (Pacific time)
 
