@@ -197,6 +197,8 @@ Maintained instruction files hold standing guidance. ADRs can record decisions, 
 
 The [engineering journal](https://selvedge.sh/journal/) connects shipped work, experiments and proposals to the project thesis: preserve the reasons and constraints behind decisions when tools change. It labels their status and links public source evidence. A proposal or passing engineering experiment is not a released feature.
 
+[Decision Lab: safe retry](https://selvedge.sh/journal/decision-lab-safe-retry/) explains the repository harness fix in PR #130: actual 0.3.21 and 0.3.22 synthetic stdio checks preserved three decision facts and exact supersession; no model edit or superiority claim. Preflight failure leaves the requested run path absent, while a later partial run must be retained and a new path used.
+
 [0.3.22: faster dense recall](https://selvedge.sh/journal/release-0-3-22-dense-recall/) records the shipped retrieval improvement, the matched synthetic benchmark, narrow diagnostics fixes, and distribution limits.
 
 [How much context do MCP tools advertise?](https://selvedge.sh/journal/measure-mcp-context-overhead/) provides a reproducible Python standard-library measurement of the released 0.3.21 manifest: eight tool definitions total 22,432 bytes as a compact UTF-8 JSON array; log_change and prior_attempts contribute 8,587 and 3,897 bytes respectively. This is a static metadata measurement, not model-billed tokens, wire cost, latency or evidence of native-client behavior. The note distinguishes a draft compact-description experiment from the published release.
