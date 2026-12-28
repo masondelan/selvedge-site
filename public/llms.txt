@@ -36,6 +36,7 @@ An empty query result means no qualifying record was found, not that the approac
 ## Engineering journal
 
 - [Engineering journal](https://selvedge.sh/journal/): dated, evidence-linked notes on shipped capabilities, experiments, and proposals; not a release feed or promised roadmap.
+- [Decision Lab: safe retry](https://selvedge.sh/journal/decision-lab-safe-retry/): .21/.22 synthetic compatibility and no-clobber preflight; no actual agent edit or benchmark win.
 - [0.3.22: faster dense recall](https://selvedge.sh/journal/release-0-3-22-dense-recall/): released local retrieval change, benchmark methods, limits and install-channel status.
 - [How much context do MCP tools advertise?](https://selvedge.sh/journal/measure-mcp-context-overhead/): reproduce the tagged 0.3.21 manifest measurement (22,432 compact UTF-8 JSON bytes across eight definitions). Metadata size is not billed model tokens, wire cost, or measured latency.
 
