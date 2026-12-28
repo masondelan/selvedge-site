@@ -1,6 +1,7 @@
 ---
 title: MCP tools
 description: The eight tools Selvedge exposes over MCP, their parameters, and what they return. This is what your AI agent actually calls.
+lastUpdated: 2026-12-27
 ---
 
 `selvedge-server` exposes eight MCP tools. Seven are read-only and idempotent; one
@@ -215,10 +216,12 @@ repeating it. New in v0.3.7; this is Selvedge's wedge.
 | `min_confidence` | `string` | `proximity_high` (default) returns the high-signal rows: attempts closed by an explicit `revert`/`reject` (confidence `exact`, v0.3.11 — always clears this floor, standalone rejections included) plus the clear tried-then-reverted proximity cases. `proximity_low` widens to the noisy tail (still-active changes, far-apart reverts). |
 | `window_minutes` | `int` | Proximity window for the add→remove revert heuristic — since v0.3.11 the tiebreaker for *implicit* removals only. Within it ⇒ `proximity_high`, beyond ⇒ `proximity_low`; attempts closed by an explicit `revert`/`reject` are `exact` regardless of the window. Default `10080` (7 days). |
 | `limit` | `int` | Default 20. |
+| `output_format` | `string` | `rows` (default, legacy list) or `report-v1` (versioned report with query diagnostics and bounded local integrity check, available since v0.3.20). |
 
 ### Returns
 
-Array of event objects (newest-first), each with the trail fields:
+With the default `rows` format, the result is an array of event objects (newest-first),
+without a chain verification check. Each event carries these trail fields:
 
 ```json
 [
@@ -234,6 +237,38 @@ Array of event objects (newest-first), each with the trail fields:
 ]
 ```
 
+With `output_format="report-v1"`, a successful result is instead a versioned object.
+For example, a query with no matching attempts and an intact local chain can return:
+
+```json
+{
+  "format": "selvedge.prior-attempts/1",
+  "attempts": [],
+  "integrity": {
+    "status": "intact",
+    "scope": "local_chain_snapshot",
+    "reason": "checked"
+  },
+  "query_status": "no_match",
+  "warnings": []
+}
+```
+
+For both formats, MCP wraps the selected value in `structuredContent.result`.
+Reports keep diagnostics separate from the original event metadata: `attempts`
+contains actual event rows, `query_status` is `matched` or `no_match`, and
+`warnings` contains human-readable diagnostic strings. Unsupported format values
+return the legacy one-element error list.
+
+Only explicit reports run the bounded chain check, in the same local snapshot
+as the recalled evidence. `integrity.status` is `intact`, `failed`, or `unknown`;
+the result includes a machine-readable reason. If the check fails or exceeds its
+work budget, evidence can still be returned with a warning. An intact chain is not
+proof of advice correctness, authorship, authenticity against a writer controlling
+the store, or complete history. No match (including an empty legacy list) is not
+approval to repeat an approach. See the [released recall-output contract](https://github.com/masondelan/selvedge/blob/53c23b26fbd0943f7583eb9eb34ac043582a40fa/docs/recall-output.md)
+for the exact schema and work limits.
+
 **Stated outcomes first, inference second (v0.3.11).** An attempt closed by an explicit
 `revert` or `reject` event reports `confidence: "exact"` — the outcome is written in the
 log, not guessed. A standalone `reject` (a path never taken, so there is no earlier
@@ -246,7 +281,7 @@ core** — and the tool is **pull-only**: it never writes and never pushes; you 
 when to ask.
 
 **Conservative by design.** `min_confidence` defaults to `proximity_high`, so an empty
-list — nothing clearly tried-and-rejected — is the normal, preferred answer over a
+result within the selected query, confidence floor and limit is preferred over a
 speculative false positive; `exact` rows always clear that default floor. You get one
 shot at the agent's trust budget. If you filter results on `confidence`, accept `exact`
 wherever you accepted `proximity_high` — rows moved between those values in v0.3.11.

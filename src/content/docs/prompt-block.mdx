@@ -1,6 +1,7 @@
 ---
 title: Selvedge project instructions for AI coding agents
 description: Install or copy project instructions for any compatible agent. Ask your agent to check prior decisions before edits, then verify a later-session lookup.
+lastUpdated: 2026-12-27
 ---
 
 Use project instructions to ask your coding agent to **check prior decisions before editing**, **record why it changed code**, and **save rejected approaches with their reasons**. Selvedge supplies the tools and this instruction block; a connected server or a saved instruction does not guarantee that the agent follows it.
@@ -11,13 +12,15 @@ Run `selvedge setup` from your project after [installing Selvedge](/start/quicks
 
 ## Copy this
 
-The code block below has a one-click **Copy** button in its top-right corner — hover it and click.
+The code block below matches the [released v0.3.22 instruction source](https://github.com/masondelan/selvedge/blob/53c23b26fbd0943f7583eb9eb34ac043582a40fa/selvedge/prompt.py). Use its **Copy** button, or run `selvedge prompt` to get the block from your installed version.
 
 ```markdown
 <!-- selvedge:start -->
 ## Selvedge — change tracking
 
-You have access to Selvedge (MCP server: `selvedge`) for change tracking.
+Use Selvedge for change tracking through its CLI or optional MCP connection
+(MCP server: `selvedge`). Both use the same local store. Use whichever route is
+available in the current workflow.
 
 **Rules:**
 
@@ -54,10 +57,10 @@ You have access to Selvedge (MCP server: `selvedge`) for change tracking.
 - Then call `selvedge.diff` or `selvedge.blame` for the entity's broader
   history before conflicting with past decisions.
 
-**The same operations are on your shell.** Selvedge is MCP-first, but the
-identical local store is also a CLI (`selvedge` is on your PATH after
-install). When the MCP server isn't loaded, you're in a shell-only subagent,
-or you just want to keep context light, use the equivalents:
+**The same operations are on your shell.** The CLI and MCP interface use the
+same local store (`selvedge` is on your PATH after install). The CLI does not
+require a running MCP server. Use the route that fits the current workflow
+and keeps context light:
 
 - Check an entity first: `selvedge prior-attempts <entity>` (was it tried and
   reverted before?), then `selvedge blame <entity>` / `selvedge diff <entity>`
