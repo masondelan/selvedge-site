@@ -12,6 +12,7 @@ head:
       content: "https://selvedge.sh/og-prior-attempts.png"
 structuredData:
   type: techarticle
+lastUpdated: 2026-12-28
 ---
 
 To reduce repeated mistakes, **record the approach, why it failed or was rejected, and what would justify trying it again**. Then instruct the coding agent to retrieve that record before editing the affected code. Selvedge provides a local MCP server and CLI for this workflow; its `prior_attempts` tool retrieves recorded attempts and outcomes by entity.
@@ -37,6 +38,18 @@ The [full agent prompt block](/prompt-block/) includes logging, changesets and C
 ## The failure, concretely
 
 Suppose an agent proposes process-local caching for a profile lookup. An earlier session rejected it because one worker could serve stale data after another worker updated the profile. The implementation alone may not preserve that rejected alternative or its reason.
+
+Before recording a real decision, install Selvedge with [uv](https://docs.astral.sh/uv/getting-started/installation/) (skip the install if you already have it) and run the following from the intended project's root. Use a disposable project if you copy the hypothetical rejection below.
+
+```bash
+uv tool install --upgrade selvedge
+selvedge init
+selvedge doctor
+```
+
+Check the `Database path` row in `doctor` before recording: confirm it points to the intended database, normally your project's `.selvedge/selvedge.db`. An explicit `SELVEDGE_DB` environment variable takes precedence; otherwise Selvedge searches parent directories for an existing project database and falls back to `~/.selvedge/selvedge.db` if none is found. See [database path resolution](/reference/configuration/#db-path-resolution).
+
+If you only want a quick trial, `selvedge demo` saves and retrieves a sample rejection in a temporary database; it does not verify your own project history or your agent's setup.
 
 Record the rejection when the reasoning is available:
 
