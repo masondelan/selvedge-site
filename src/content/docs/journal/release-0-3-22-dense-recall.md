@@ -1,7 +1,7 @@
 ---
 title: Selvedge 0.3.22 — faster recall in dense decision histories
 description: A measured local retrieval improvement for dense decision histories, with synthetic warm stdio p95 results, unchanged contracts, and release availability.
-lastUpdated: 2026-12-26
+lastUpdated: 2026-12-28
 ---
 
 **Shipped · December 26, 2026 (Pacific time; December 27 UTC).**
@@ -52,6 +52,27 @@ is separate and did not ship in 0.3.22.
   filter one identified malformed-request warning in SDK 1.x. The protocol
   error remains; this does not suppress every log or guarantee complete
   redaction.
+
+## External smoke-test evidence (December 28, 2026)
+
+[AddonAudit (addonaudit.com)](https://addonaudit.com/addon/io-github-masondelan-selvedge/)
+reported all eight automated checks passing for the pinned PyPI package
+`selvedge==0.3.22` on December 28, 2026 (18:51 UTC). Its network-disabled
+sandbox completed the MCP handshake in 1,124 ms and listed eight tools without
+real credentials. All three sampled no-argument read-only calls
+(`history`, `prior_attempts`, `stale_decisions`) returned without protocol
+errors. The report found no known advisories in its **one scanned PyPI
+package**, no declared install scripts, and no credential-pattern matches in
+the tested artifact.
+
+This is a dated, automated third-party smoke test, not a security audit,
+certification, full dependency assessment or evidence of adoption. The calls
+used the sandbox's fallback database, so the report does not establish
+project-store persistence, correct retrieval of a saved decision, or agent
+behavior. AddonAudit re-tests weekly; consult the [public report](https://addonaudit.com/addon/io-github-masondelan-selvedge/),
+[raw audit JSON](https://addonaudit.com/audits/io-github-masondelan-selvedge.json)
+and [methodology](https://addonaudit.com/methodology/) for current scope and
+results.
 
 ## Try the release
 
