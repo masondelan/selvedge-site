@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
+import { checkLocalStylesheets } from './stylesheet-links.mjs';
 import { legacyDestinations } from '../src/data/homepage.mjs';
 import { contentPages } from './site-content.mjs';
 
@@ -89,5 +90,8 @@ for (const [hash, target] of Object.entries(legacyDestinations)) {
   assert(graph.has(site + url.pathname), `Missing legacy destination: ${target}`);
   if (url.hash) assert(ids.get(site + url.pathname).has(url.hash.slice(1)), `Missing fragment: ${target}`);
 }
+// Catch stale hashed stylesheet hrefs even when all navigation links pass.
+const stylesheetCount = await checkLocalStylesheets(new URL('../dist/client/', import.meta.url), site);
+console.log('PASS: ' + stylesheetCount + ' same-origin stylesheet references resolve to local files.');
 assert((await read('robots.txt')).includes('Sitemap: ' + site + '/sitemap-index.xml'));
 console.log(`PASS: ${urls.length} sitemap pages, ${internalLinks.length} internal links and fragments, unique titles, descriptions, canonical/social metadata, JSON-LD, homepage reachability, and legacy destinations.`);
