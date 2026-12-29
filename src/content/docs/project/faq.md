@@ -11,6 +11,12 @@ Selvedge is a local MCP server and CLI for recording code decisions, stated reas
 
 Yes. MIT-licensed. Source: [github.com/masondelan/selvedge](https://github.com/masondelan/selvedge).
 
+## Which Selvedge MCP server should I install?
+
+Selvedge (selvedge.sh) is the local decision-memory MCP server maintained at [masondelan/selvedge](https://github.com/masondelan/selvedge). Its [PyPI package](https://pypi.org/project/selvedge/) is `selvedge`, and its [official MCP Registry identifier](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.masondelan%2Fselvedge/versions/latest) is `io.github.masondelan/selvedge`. With uv installed, the local stdio server command is `uvx --from selvedge selvedge-server`.
+
+[Selvage Protocol](https://github.com/selvage-protocol/mcp) and [Selvage Lab](https://github.com/selvage-lab/selvage) use a different spelling (`selvage`) and are separate projects.
+
 ## Does Selvedge require an account, API key, or payment card?
 
 No Selvedge account, API key, or payment card is required to install and use the open-source CLI or local stdio MCP server. Selvedge stores its decision history locally in SQLite. Your coding agent or model provider may have separate account and billing requirements.
