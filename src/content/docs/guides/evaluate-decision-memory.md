@@ -1,7 +1,7 @@
 ---
 title: Evaluate decision memory in your coding workflow
 description: Test whether saved project decisions are retrieved and applied, with no-memory and maintained-file controls, changed constraints, and visible failure evidence.
-lastUpdated: 2026-12-23
+lastUpdated: 2026-12-29
 ---
 
 Useful decision memory must survive a fresh session and help with the next relevant task. Test retrieval and application separately. Connecting an MCP server, seeing a plausible answer, or counting recorded events is not enough to establish either outcome.
@@ -39,7 +39,9 @@ The commands below use a POSIX shell (for example, Bash or Zsh) with `mktemp` an
 
 ```sh
 git clone https://github.com/masondelan/selvedge.git
-cd selvedge/examples/decision-lab
+cd selvedge
+git checkout --detach 0ee3fb29f8220cb5c904f66a6639738c68566cb2
+cd examples/decision-lab
 LAB_RUN=$(mktemp -d)
 python3 -B tools/prepare.py plain "$LAB_RUN/plain"
 python3 -B evaluator/check.py "$LAB_RUN/plain/workspace" \
@@ -48,7 +50,44 @@ python3 -B evaluator/check.py "$LAB_RUN/plain/workspace" \
 
 The checker should exit with status `1` before any edits: explicit TSV fails, while default CSV, explicit CSV, and rejection of unsupported formats pass. This is the expected starting point, not a setup error. The [lab README](https://github.com/masondelan/selvedge/blob/main/examples/decision-lab/README.md) explains the coding exercise, evaluator limits, and optional Selvedge comparison.
 
-Tried the lab? [Share the checker result or the first step that blocked you](https://github.com/masondelan/selvedge/discussions/94). For a baseline attempt, include your operating system and shell, plus either the first command that failed or whether only explicit TSV failed as expected. Use the sample project and leave out private code, prompts, paths, and database contents.
+## Verify the released Selvedge arm
+
+The same fixture can check that the **released 0.3.22** MCP server returns the decision history in a fresh process, without a model or agent configuration. Continue from the pinned checkout and `LAB_RUN` above. Installing Selvedge needs network access; the local preparation and stdio check need no account or model calls. The installer uses an isolated virtual environment, not global setup.
+
+```sh
+python3 -m venv "$LAB_RUN/selvedge-env"
+"$LAB_RUN/selvedge-env/bin/python" -m pip install --only-binary=:all: 'selvedge==0.3.22'
+```
+
+```sh
+python3 -B tools/prepare.py selvedge "$LAB_RUN/selvedge" \
+  --selvedge "$LAB_RUN/selvedge-env/bin/selvedge"
+"$LAB_RUN/selvedge-env/bin/python" -I tools/verify_mcp.py "$LAB_RUN/selvedge" \
+  --server "$LAB_RUN/selvedge-env/bin/selvedge-server"
+```
+
+The prepare command creates a new synthetic database and checks the seeded history against the plain-file facts. The verifier starts the installed stdio server in the prepared workspace, discovers its tools, and calls `diff` on the fixture entity. Expect a JSON result with `transport: "stdio"`, `tool: "diff"`, `tool_count: 8` (reported, not asserted), `events: 3`, `equal_decision_facts: true` and `supersede_link_verified: true`. It checks the three stored reasons, the rejection's revisit condition, and the explicit link from its superseding event back to the rejection. It does not test an agent's decision to retrieve or apply those facts.
+
+The code is still untouched. Run the independent behavior checker against this arm:
+
+```sh
+python3 -B evaluator/check.py "$LAB_RUN/selvedge/workspace" \
+  --manifest "$LAB_RUN/selvedge/workspace-manifest.json"
+```
+
+This should also exit `1`: only explicit TSV fails. A successful stdio lookup should not change the code or turn a failing case into a passing one. If preparation fails before creating the run directory, correct the setup and retry; if it leaves a partial run, retain it and choose a fresh run path. See the [safe-retry note](/journal/decision-lab-safe-retry/) and the [pinned Lab README](https://github.com/masondelan/selvedge/blob/0ee3fb29f8220cb5c904f66a6639738c68566cb2/examples/decision-lab/README.md).
+
+**Optional agent exercise.** Start a fresh session with only the printed workspace as task context, beginning with `TASK.md`. The Selvedge workspace's `CONTEXT.md` describes its scoped CLI lookup; use the installed executable, not global setup. If you test MCP delivery with a compatible client, configure that client's disposable instance against the same prepared database and record the actual tool trace. Restrict filesystem and network tools; keep the evaluator, reference solution and other comparison arms inaccessible to the model. Review the candidate diff before independently running the checker again. The checker is not a security sandbox. A retrieved record does not establish that the agent used it or that the edit was correct.
+
+Tried either arm? [Share the result or first blocker in Discussion #94](https://github.com/masondelan/selvedge/discussions/94). For a voluntary synthetic report, include:
+
+- Operating system, shell and Python version; Selvedge version if installed.
+- Agent and model (or model-free), mode (`plain` or `selvedge`), and fixture (public CSV/TSV Lab or a variant).
+- Stage: untouched baseline, retrieval smoke check, after a candidate edit, or blocked before the checker.
+- Whether the decision was read before editing (yes, no or unknown); report the stdio check separately from an agent trace.
+- Checker exit/result or the first command that blocked you.
+
+Leave out private code, prompts, paths, credentials and database contents. Teams wishing to opt in to a broader real-workflow pilot can use [Discussion #49](https://github.com/masondelan/selvedge/discussions/49) for a project they control. Its separate consent for internal review of supplied redacted notes does not authorize a public testimonial or additional data collection.
 
 ## Reproduce the configuration pilot
 

@@ -1,7 +1,7 @@
 ---
 title: "Codebase memory MCP servers: 8 options compared"
 description: Compare 8 codebase memory MCP servers and alternatives by code navigation, session recall, decision history and local setup. Choose the right tool for your workflow.
-lastUpdated: 2026-12-25
+lastUpdated: 2026-12-29
 structuredData:
   type: techarticle
 ---
@@ -12,7 +12,7 @@ If you are looking for a **codebase-memory-mcp alternative**, Selvedge fits the 
 
 We maintain Selvedge. This is a documentation-based comparison, reviewed December 24 Pacific time (December 25, 2026 UTC), with [versioned sources below](#sources-and-scope). It is not a benchmark of the other tools.
 
-For a hands-on Selvedge evaluation, start with the [agent-neutral quickstart](/start/quickstart/), then [verify a real decision in a fresh session](/guides/verify-first-decision/). To evaluate a small synthetic fixture before installing Selvedge, [try the offline Decision Lab](/guides/evaluate-decision-memory/#try-the-offline-decision-lab).
+For a hands-on Selvedge evaluation, start with the [agent-neutral quickstart](/start/quickstart/), then [check that a real decision is retrieved in a fresh session](/guides/verify-first-decision/). To evaluate a small synthetic fixture before installing Selvedge, [try the offline Decision Lab](/guides/evaluate-decision-memory/#try-the-offline-decision-lab).
 
 ## The four jobs
 
@@ -36,7 +36,7 @@ These are selection questions, not exclusive categories. codebase-memory-mcp doc
 | [mem0](https://github.com/mem0ai/mem0) | General memory extraction and retrieval for agents and applications, including temporal and multi-level memory (source Python package 2.2.1) | Apache-2.0; self-hosted and managed options. Inspect model, embedding and storage configuration before assuming offline operation. |
 | [Reference MCP memory server](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) | Entities, relationships and observations in a knowledge graph (source memory package 2.2.4) | Local JSONL with locking/atomic replacement; stdio/HTTP and documented stateless support. Configure storage for later sessions. See [mixed license terms](https://github.com/modelcontextprotocol/servers/blob/27190e142ff46b7795382ebdb54bff916d751726/src/memory/LICENSE). |
 | [claude-code-memory](https://github.com/ViralV00d00/claude-code-memory) | Coding activity, recorded decisions, patterns and relationships (older source snapshot, no release verified) | Requires a separately configured Neo4j database, local or cloud. README says MIT; linked license file was not available in the reviewed snapshot. |
-| **Selvedge 0.3.21** | Recorded reasons and outcomes for functions, columns, routes and other entities; explicit reconsideration and bounded native transfer | MIT; local SQLite under `.selvedge/`, MCP/CLI. Deterministic core needs no LLM; recording and retrieval are explicit. |
+| **Selvedge 0.3.22** | Recorded reasons and outcomes for functions, columns, routes and other entities; explicit reconsideration and bounded native transfer | MIT; local SQLite under `.selvedge/`, MCP/CLI. Deterministic core needs no LLM; recording and retrieval are explicit. |
 
 A local memory server does not make the whole coding workflow offline: the connected agent may send retrieved content to its model provider. Installation and optional models can also require downloads.
 
@@ -101,3 +101,4 @@ The descriptions above summarize these repository documentation snapshots. Packa
 - [mem0 README](https://github.com/mem0ai/mem0/blob/01e71093f862b7a76d83384433f7be3a955da06e/README.md)
 - [Reference MCP memory server README](https://github.com/modelcontextprotocol/servers/blob/27190e142ff46b7795382ebdb54bff916d751726/src/memory/README.md)
 - [claude-code-memory README](https://github.com/ViralV00d00/claude-code-memory/blob/4ea2c484a07cee53c9c2abb2abcd0474fc2effc7/README.md)
+- [Selvedge 0.3.22 release](https://github.com/masondelan/selvedge/releases/tag/v0.3.22) (release row updated December 29, 2026 UTC; other sources retain the review date above).
