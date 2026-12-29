@@ -12,6 +12,10 @@ Keep the same database available across sessions, use consistent entity paths, a
 
 ## Install and setup
 
+See the [project identity FAQ](https://selvedge.sh/project/faq/#which-selvedge-mcp-server-should-i-install). Selvedge (selvedge.sh) is the local decision-memory MCP server maintained at [masondelan/selvedge](https://github.com/masondelan/selvedge). Its [PyPI package](https://pypi.org/project/selvedge/) is `selvedge`, and its [official MCP Registry identifier](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.masondelan%2Fselvedge/versions/latest) is `io.github.masondelan/selvedge`. With uv installed, the local stdio server command is `uvx --from selvedge selvedge-server`.
+
+[Selvage Protocol](https://github.com/selvage-protocol/mcp) and [Selvage Lab](https://github.com/selvage-lab/selvage) use a different spelling (`selvage`) and are separate projects.
+
 With uv installed (https://docs.astral.sh/uv/getting-started/installation/):
 
 ```bash
