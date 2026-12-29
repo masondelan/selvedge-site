@@ -19,6 +19,7 @@
   --selvedge-indigo-deep: #142142;
   --selvedge-red: #b23a2a;
   --selvedge-red-bright: #d24a37;
+  --selvedge-red-text-dark: #ed715e;
   --selvedge-ecru: #ede5d3;
   --selvedge-ecru-dark: #d8cfb9;
   --selvedge-ink: #0e1525;
@@ -112,9 +113,11 @@
   border-right-color: var(--selvedge-red-bright);
 }
 
-/* Code blocks — slightly warmer paper in light mode */
-:root[data-theme="light"] .expressive-code {
-  --ec-frm-edBg: #f1e9d2;
+/* Improve dark documentation link text without changing the brand red
+ * used for decorative stripes, borders or filled controls. Starlight's
+ * normal link, hover and focus selectors still choose their own states. */
+:root[data-theme="dark"] .docs-page .sl-markdown-content a:not(:where(.not-content *)) {
+  --sl-color-text-accent: var(--selvedge-red-text-dark);
 }
 
 /* Pull quotes / callouts inherit the indigo + red palette properly */
@@ -322,7 +325,7 @@ a[aria-current="page"] {
 :root[data-theme="dark"] nav.sidebar a[aria-current="page"],
 :root[data-theme="dark"] .sidebar a[aria-current="page"],
 :root[data-theme="dark"] a[aria-current="page"] {
-  color: var(--selvedge-red-bright) !important;
+  color: var(--selvedge-red-text-dark) !important;
   border-left-color: var(--selvedge-red-bright);
 }
 
