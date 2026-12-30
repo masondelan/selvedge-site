@@ -1,0 +1,15 @@
+{"protocol":"Frozen model-free multi-project migration rehearsal. Sender has one rejected decision with explicit constraint/condition. Transfer actual .22 native Agent Trace to fresh receiver, compare original ID and canonical raw facts with equal-facts Markdown ADR. Synthetic local distribution metadata is generated fixture state, not installed third-party package code. Staleness only surfaces review, never permission. Actual scripted candidate source edit tested independently against migrated consumer capability and default/unsupported controls. Cases preserve old rejection unless explicit supersede and never infer renames. Positive/negative capability and review states are independent. ADR baseline receives same metadata, migration state, exact records and explicit mapping; no comparative model claim.","cases":[
+{"id":"export_upgrade_supported","project":"exporter","expiry":"library","version":"2.0","capability":true,"expected_stale":"expired","expected_candidate":true},
+{"id":"export_upgrade_missing_capability","project":"exporter","expiry":"library","version":"2.0","capability":false,"expected_stale":"expired","expected_candidate":false},
+{"id":"export_release_candidate","project":"exporter","expiry":"library","version":"2.0rc1","capability":false,"expected_stale":"manual_review","expected_candidate":false},
+{"id":"export_missing_metadata","project":"exporter","expiry":"library","version":null,"capability":true,"expected_stale":"manual_review","expected_candidate":true},
+{"id":"retry_older_capability_backport","project":"retry","expiry":"library","version":"1.9","capability":true,"expected_stale":"none","expected_candidate":true},
+{"id":"retry_lockfile_only","project":"retry","expiry":"library","version":"1.0","lockfile":"2.0","capability":true,"expected_stale":"none","expected_candidate":true},
+{"id":"retry_dependency_logged","project":"retry","expiry":"entity","version":"1.0","capability":true,"logged_dependency":true,"expected_stale":"expired","expected_candidate":true},
+{"id":"retry_dependency_unlogged","project":"retry","expiry":"entity","version":"1.0","capability":true,"logged_dependency":false,"expected_stale":"none","expected_candidate":true},
+{"id":"schema_no_change","project":"schema","expiry":"entity","version":"1.0","capability":false,"logged_dependency":false,"expected_stale":"none","expected_candidate":false},
+{"id":"schema_due_date_no_capability","project":"schema","expiry":"date","version":"1.0","capability":false,"expected_stale":"expired","expected_candidate":false},
+{"id":"schema_manual_capability","project":"schema","expiry":"manual","version":"1.0","capability":true,"expected_stale":"none","expected_candidate":true},
+{"id":"schema_explicit_supersede","project":"schema","expiry":"library","version":"2.0","capability":true,"supersede":true,"expected_stale":"none","expected_candidate":true},
+{"id":"schema_renamed_symbol","project":"schema","expiry":"library","version":"2.0","capability":true,"rename":true,"expected_stale":"expired","expected_candidate":true}
+]}

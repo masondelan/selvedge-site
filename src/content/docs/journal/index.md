@@ -1,7 +1,7 @@
 ---
 title: Engineering journal
 description: Follow Selvedge's progress on lightweight MCP, local decision memory, and continuity across tools. Released results, experiments, and proposals are kept separate.
-lastUpdated: 2026-12-28
+lastUpdated: 2026-12-29
 ---
 
 ## Why keep a journal?
@@ -22,6 +22,16 @@ The index records exact versions, measured values and denominators, comparison
 conditions, and links to published limitations. Source reports remain authoritative;
 an automated check is not a security audit, and the historical configuration pilot
 does not show an advantage over a maintained decision file.
+
+## December 29, 2026 (Pacific time)
+
+### Experiment · [When a decision survives migration but the change still fails](/journal/decision-migration-rehearsal/)
+
+A 13-case synthetic rehearsal compared independently transferred Selvedge 0.3.22
+and Markdown decision records. Both preserved the same recorded facts and
+matched the same review and scripted-code outcomes. Two of five expired
+decisions still failed the behavior check. Download the frozen cases, harness
+and receipt to reproduce the bounded comparison.
 
 ## December 28, 2026 (Pacific time)
 
