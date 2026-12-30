@@ -165,10 +165,14 @@ Correctness checks against the Selvedge store, in two tiers:
 - **`must_fail`** — SQLite corruption, schema mismatch, invariant violations (empty
   `entity_path`, unknown `change_type`, bad timestamps), and — since v0.3.11 —
   **`chain_intact`**: an end-to-end recomputation of the tamper-evidence hash chain
-  (hashes, `prev_hash` threading, sequence contiguity, tombstone accounting). A chained
-  row that was edited, deleted, or reordered out-of-band fails this check, which names
-  the exact sequence number. Nothing legitimate can trip it — `migrate-paths --apply`
-  and a destructive-gated prune append boundary records instead of breaking the chain.
+  (protected-content hashes, `prev_hash` threading, sequence contiguity and supported
+  boundary records). For supported local chain formats, the check reports detected
+  inconsistencies; `migrate-paths --apply`
+  and a destructive-gated prune append boundary records. Prune tombstones account for
+  absent chained events by count, not by event identity. A passing recomputation of
+  existing chain records indicates local consistency within the verifier's scope, not
+  which events were pruned, record authenticity or complete history. A PASS when there
+  are no chain records is not chain verification.
 - **`should_warn`** — soft signals (singleton changesets, events past the backfill
   window with no `git_commit`), plus **`chain_coverage`** (v0.3.11): a count of events
   rows with no chain record. Expected on every install upgraded from pre-0.3.11 —
