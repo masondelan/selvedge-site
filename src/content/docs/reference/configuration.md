@@ -70,6 +70,39 @@ recall proves that a client activated its hooks or that an agent used the record
 For those checks, see [verify your first decision](/guides/verify-first-decision/)
 and [agent lifecycle hooks](/guides/agent-lifecycle-hooks/).
 
+### smolagents returns only one decision record
+
+First confirm the selected database. In a [December 30, 2026 independent report](https://github.com/huggingface/smolagents/discussions/3624#discussioncomment-20894310), MURAD135 tested the Decision Lab with Selvedge 0.3.21, smolagents 1.26.2, mcpadapt 0.1.20 and MCP Python SDK 1.30.0. Across two prepared stores, all four structured-mode calls returned the complete three-record result; all four text-mode calls returned only its first record. The adapter logged a warning, which may not be visible in every client.
+
+[smolagents 1.26.2](https://github.com/huggingface/smolagents/blob/v1.26.2/src/smolagents/mcp_client.py) defaults to text mode. Set `structured_output=True` on `MCPClient` itself: [mcpadapt 0.1.20](https://github.com/grll/mcpadapt/blob/v0.1.20/src/mcpadapt/smolagents_adapter.py) then returns available structured content instead of selecting the first text item.
+
+In our 0.3.22 raw SDK check, eight nonempty replies preserved all three records; two no-match replies had empty content and result lists. The pinned adapter source checks empty content before structured data; we have not run the current-release adapter no-match path. We have not run the 0.3.22 smolagents adapter on nonempty replies either.
+
+For a model-free reproduction, first prepare the [released Decision Lab arm](/guides/evaluate-decision-memory/#verify-the-released-selvedge-arm). Use a separate client environment with `smolagents[mcp]==1.26.2`, `mcpadapt==0.1.20` and `mcp==1.30.0`. In a synchronous script, construct `params` using the same `StdioServerParameters` as the pinned Lab's `tools/verify_mcp.py`: its absolute server path, synthetic workspace and explicit database override. Then run:
+
+```python
+from smolagents import MCPClient
+
+with MCPClient(params, structured_output=True) as tools:
+    diff = next(tool for tool in tools if tool.name == "diff")
+    response = diff(entity_path="export.py")
+rows = response.get("result") if isinstance(response, dict) else None
+if not isinstance(rows, list) or len(rows) != 3:
+    raise RuntimeError("Expected three decision records")
+by_kind = {row["change_type"]: row for row in rows}
+if set(by_kind) != {"reject", "modify", "supersede"}:
+    raise RuntimeError("Missing decision kind")
+rejected, superseding = by_kind["reject"], by_kind["supersede"]
+if (len({row["id"] for row in rows}) != 3
+    or any(row["entity_path"] != "export.py" for row in rows)
+    or superseding["supersedes"] != rejected["id"]
+    or rejected["superseded_by"] != superseding["id"]):
+    raise RuntimeError("Missing exact supersession endpoints")
+print("Three records and both link endpoints present")
+```
+
+Compare all fields with the raw SDK for full parity. Without structured data, the adapter may still select just the first item; inspect raw SDK content and its structured result before concluding history is missing. The probe records local tool use. These transport checks do not establish agent reasoning or correct edits.
+
 ## Environment variables
 
 | Variable | Default | Effect |
