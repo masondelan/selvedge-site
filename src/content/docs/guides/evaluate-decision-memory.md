@@ -2,7 +2,15 @@
 title: Evaluate decision memory in your coding workflow
 description: Test whether saved project decisions are retrieved and applied, with no-memory and maintained-file controls, changed constraints, and visible failure evidence.
 lastUpdated: 2026-12-29
+head:
+  - tag: link
+    attrs:
+      rel: alternate
+      type: text/markdown
+      href: /guides/evaluate-decision-memory.md
 ---
+
+[Read this guide as Markdown](/guides/evaluate-decision-memory.md) for a plain-text copy to use with coding agents or other tools.
 
 Useful decision memory must survive a fresh session and help with the next relevant task. Test retrieval and application separately. Connecting an MCP server, seeing a plausible answer, or counting recorded events is not enough to establish either outcome.
 

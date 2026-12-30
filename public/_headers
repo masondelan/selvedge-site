@@ -35,3 +35,10 @@
 
 /
   Cache-Control: public, max-age=0, must-revalidate
+
+# Single-page Markdown alternate: accessible to readers and tools, not a
+# separate search result competing with the canonical documentation page.
+/guides/evaluate-decision-memory.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=0, must-revalidate
