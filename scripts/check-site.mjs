@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { checkLocalStylesheets } from './stylesheet-links.mjs';
+import { checkEvidenceAssets } from './evidence-v1.mjs';
 import { legacyDestinations } from '../src/data/homepage.mjs';
 import { contentPages } from './site-content.mjs';
 
@@ -93,5 +94,7 @@ for (const [hash, target] of Object.entries(legacyDestinations)) {
 // Catch stale hashed stylesheet hrefs even when all navigation links pass.
 const stylesheetCount = await checkLocalStylesheets(new URL('../dist/client/', import.meta.url), site);
 console.log('PASS: ' + stylesheetCount + ' same-origin stylesheet references resolve to local files.');
+const evidenceCount = await checkEvidenceAssets(new URL('../dist/client/evidence/', import.meta.url));
+console.log('PASS: '+evidenceCount+' reviewed evidence assets match exact v1 bytes.');
 assert((await read('robots.txt')).includes('Sitemap: ' + site + '/sitemap-index.xml'));
 console.log(`PASS: ${urls.length} sitemap pages, ${internalLinks.length} internal links and fragments, unique titles, descriptions, canonical/social metadata, JSON-LD, homepage reachability, and legacy destinations.`);

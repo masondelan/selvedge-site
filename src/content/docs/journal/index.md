@@ -17,6 +17,12 @@ more useful and portable without making the local core heavier.
 exists for a candidate, but it is not released. **Proposed** means the first
 implementation or acceptance test is still ahead of us.
 
+[Download the dated evidence index (JSON)](/evidence/v1.json) or its [schema](/evidence/v1.schema.json).
+The index records exact versions, measured values and denominators, comparison
+conditions, and links to published limitations. Source reports remain authoritative;
+an automated check is not a security audit, and the historical configuration pilot
+does not show an advantage over a maintained decision file.
+
 ## December 28, 2026 (Pacific time)
 
 ### Engineering note · [Fix the lab before measuring agent memory](/journal/decision-lab-safe-retry/)
