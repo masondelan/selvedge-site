@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Selvedge public evidence catalog v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "reviewed_on",
+    "project",
+    "canonical_site",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "reviewed_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "project": {
+      "const": "Selvedge"
+    },
+    "canonical_site": {
+      "const": "https://selvedge.sh/"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "producer",
+          "observed_on",
+          "date_basis",
+          "versions",
+          "scope",
+          "method",
+          "comparator",
+          "source_receipts",
+          "measurements",
+          "limitations"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]+$"
+          },
+          "kind": {
+            "enum": [
+              "external-smoke-test",
+              "maintainer-synthetic-benchmark",
+              "maintainer-synthetic-compatibility-check",
+              "maintainer-historical-model-pilot"
+            ]
+          },
+          "producer": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "observed_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "date_basis": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\d+\\.\\d+\\.\\d+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "comparator": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "source_receipts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "url",
+                "role",
+                "snapshot"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://(?:selvedge\\.sh|addonaudit\\.com|github\\.com)/[^?\\s]+$"
+                },
+                "role": {
+                  "enum": [
+                    "result",
+                    "method",
+                    "human-summary"
+                  ]
+                },
+                "snapshot": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "minItems": 2
+          },
+          "measurements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "condition",
+                "value",
+                "unit",
+                "denominator",
+                "denominator_note"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "condition": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "unit": {
+                  "enum": [
+                    "checks",
+                    "calls",
+                    "tools",
+                    "ms",
+                    "advisories",
+                    "packages",
+                    "checksums",
+                    "facts",
+                    "exit-code",
+                    "trials"
+                  ]
+                },
+                "denominator": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1
+                },
+                "denominator_note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "minItems": 2
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

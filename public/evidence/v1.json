@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-29",
+  "project": "Selvedge",
+  "canonical_site": "https://selvedge.sh/",
+  "records": [
+    {
+      "id": "addonaudit-2026-12-28-0-3-22",
+      "kind": "external-smoke-test",
+      "producer": "AddonAudit",
+      "observed_on": "2026-12-28",
+      "date_basis": "UTC audit timestamp: 2026-12-28T18:51:05Z",
+      "versions": ["0.3.22"],
+      "scope": "One pinned PyPI artifact and a network-disabled stdio sandbox without credentials; three read-only no-argument calls were evaluated separately from the tier. The sandbox log reports a fallback global database, not a selected project-local database; no seeded project history was tested.",
+      "method": "Automated package checks, OSV lookup for the single scanned package, MCP handshake and tools/list, then history, prior_attempts and stale_decisions without arguments.",
+      "comparator": "None; a dated automated smoke test.",
+      "source_receipts": [
+        {"url": "https://addonaudit.com/audits/io-github-masondelan-selvedge.json", "role": "result", "snapshot": "auditedAt 2026-12-28T18:51:05Z; mutable current report, recheck timestamp before reuse"},
+        {"url": "https://addonaudit.com/methodology/", "role": "method", "snapshot": "methodology observed 2026-12-29"},
+        {"url": "https://selvedge.sh/journal/#external-evidence--addonaudit-tests-selvedge-0322", "role": "human-summary", "snapshot": "December 28 journal entry"}
+      ],
+      "measurements": [
+        {"name": "automated checks passed", "condition": "reported audit checks", "value": 8, "unit": "checks", "denominator": 8, "denominator_note": "Number of checks in the dated report."},
+        {"name": "no-argument read-only calls without reported protocol error", "condition": "separate no-argument call smoke test; no seeded semantic results", "value": 3, "unit": "calls", "denominator": 3, "denominator_note": "Three specified calls, not eight tool-behavior tests."},
+        {"name": "tools listed", "condition": "stdio handshake", "value": 8, "unit": "tools", "denominator": null, "denominator_note": "Count, not a success rate; repeated-run denominator not reported."},
+        {"name": "time to ready", "condition": "reported sandbox observation", "value": 1124, "unit": "ms", "denominator": null, "denominator_note": "One reported observation; repeated measurements or percentile not supplied."},
+        {"name": "known advisories returned", "condition": "scanned PyPI package only", "value": 0, "unit": "advisories", "denominator": null, "denominator_note": "Count, not proportion; coverage was one scanned package."},
+        {"name": "packages scanned for advisories", "condition": "PyPI package", "value": 1, "unit": "packages", "denominator": null, "denominator_note": "Scope count, not full transitive dependency coverage."}
+      ],
+      "limitations": ["Not a security audit or certification.", "No seeded decision retrieval, write, agent edit, adoption, or SLA was tested; the reported fallback global database does not establish project-local behavior.", "Do not read this dated finding as present-tense advisory or dependency coverage.", "Source report is refreshed periodically; retain timestamp and version."]
+    },
+    {
+      "id": "dense-recall-2026-12-27-matched",
+      "kind": "maintainer-synthetic-benchmark",
+      "producer": "Selvedge maintainers",
+      "observed_on": "2026-12-27",
+      "date_basis": "UTC release date and recorded evidence in closed benchmark PR #124",
+      "versions": ["0.3.22"],
+      "scope": "Synthetic complete-chain histories; one hosted Python 3.12 runner; permanent indexed-recall candidate shipped in 0.3.22, but timing comparison was a temporary wrapper benchmark.",
+      "method": "Alternating matched old walk and indexed candidate in otherwise identical processes, one discarded warmup, 30 warm local-stdio samples per arm at each size; nearest-rank p95.",
+      "comparator": "Frozen old scan in matched wrapper versus exact candidate 411afb8ed10e2edcda114fb6e80dc6d82d6f9abe; benchmark head 0a44c187559b084f36d1e8c7ff52e31281d2d243.",
+      "source_receipts": [
+        {"url": "https://github.com/masondelan/selvedge/pull/124", "role": "result", "snapshot": "closed unmerged benchmark record, exact head 0a44c187559b084f36d1e8c7ff52e31281d2d243"},
+        {"url": "https://selvedge.sh/journal/release-0-3-22-dense-recall/#what-changed-in-the-measurements", "role": "human-summary", "snapshot": "2026-12-26 Pacific release journal"},
+        {"url": "https://github.com/masondelan/selvedge/pull/121", "role": "method", "snapshot": "permanent candidate head 411afb8ed10e2edcda114fb6e80dc6d82d6f9abe"}
+      ],
+      "measurements": [
+        {"name": "warm stdio p95", "condition": "100 events; baseline", "value": 10.676, "unit": "ms", "denominator": 30, "denominator_note": "Warm samples per arm; p95, not a fraction."},
+        {"name": "warm stdio p95", "condition": "100 events; candidate", "value": 10.725, "unit": "ms", "denominator": 30, "denominator_note": "Warm samples per arm; p95, not a fraction."},
+        {"name": "warm stdio p95", "condition": "1000 events; baseline", "value": 55.899, "unit": "ms", "denominator": 30, "denominator_note": "Warm samples per arm; p95, not a fraction."},
+        {"name": "warm stdio p95", "condition": "1000 events; candidate", "value": 16.804, "unit": "ms", "denominator": 30, "denominator_note": "Warm samples per arm; p95, not a fraction."},
+        {"name": "warm stdio p95", "condition": "10000 events; baseline", "value": 4029.351, "unit": "ms", "denominator": 30, "denominator_note": "Warm samples per arm; p95, not a fraction."},
+        {"name": "warm stdio p95", "condition": "10000 events; candidate", "value": 106.794, "unit": "ms", "denominator": 30, "denominator_note": "Warm samples per arm; p95, not a fraction."}
+      ],
+      "limitations": ["100-event p95 increased 0.46%; it remained below the predeclared 10% guard.", "Checked row, report and warning outputs matched; event and chain state unchanged. The 1,000- and 10,000-event report integrity status was unknown (budget_exceeded), not verified integrity.", "Single runner and matched wrapper, not separately installed releases, production workloads, billed tokens or agent correctness.", "No comparison with other products. Tool-description compression was separate and did not ship in 0.3.22."]
+    },
+    {
+      "id": "decision-lab-2026-12-28-compatibility",
+      "kind": "maintainer-synthetic-compatibility-check",
+      "producer": "Selvedge maintainers",
+      "observed_on": "2026-12-28",
+      "date_basis": "Pacific date of public engineering note; exact execution timestamp not specified there",
+      "versions": ["0.3.21", "0.3.22"],
+      "scope": "Two released installations in disposable offline test environments (Python 3.12.16 and 3.14.9 respectively; both MCP SDK 1.30.0); untouched synthetic CSV/TSV fixture.",
+      "method": "Confirm fixture checksums, compare seeded decisions against equal facts in a maintained JSON file, open fresh stdio server for diff retrieval and exact supersession, run independent behavior checker on the untouched exporter.",
+      "comparator": "Equal-facts maintained JSON-file and released Selvedge preparations; no agent-generated edits.",
+      "source_receipts": [
+        {"url": "https://selvedge.sh/journal/decision-lab-safe-retry/#what-we-actually-checked", "role": "result", "snapshot": "2026-12-28 engineering note, exact version/runtime table"},
+        {"url": "https://github.com/masondelan/selvedge/pull/130", "role": "method", "snapshot": "Lab safe-retry PR merged into 62b693ab6e5d8479c96b1b2ad9132513dea8b79d"},
+        {"url": "https://selvedge.sh/guides/evaluate-decision-memory/#verify-the-released-selvedge-arm", "role": "human-summary", "snapshot": "Guide reproduction steps at checked-out fixture 0ee3fb29f8220cb5c904f66a6639738c68566cb2"}
+      ],
+      "measurements": [
+        {"name": "fixture checksums matched", "condition": "0.3.21", "value": 10, "unit": "checksums", "denominator": 10, "denominator_note": "Declared fixture checksums."},
+        {"name": "fixture checksums matched", "condition": "0.3.22", "value": 10, "unit": "checksums", "denominator": 10, "denominator_note": "Declared fixture checksums."},
+        {"name": "equal decision facts", "condition": "0.3.21", "value": 3, "unit": "facts", "denominator": 3, "denominator_note": "Three seeded fixture facts."},
+        {"name": "equal decision facts", "condition": "0.3.22", "value": 3, "unit": "facts", "denominator": 3, "denominator_note": "Three seeded fixture facts."},
+        {"name": "tools listed", "condition": "0.3.21 fresh stdio", "value": 8, "unit": "tools", "denominator": null, "denominator_note": "Tool count reported; not an assertion of tool behavior."},
+        {"name": "tools listed", "condition": "0.3.22 fresh stdio", "value": 8, "unit": "tools", "denominator": null, "denominator_note": "Tool count reported; not an assertion of tool behavior."},
+        {"name": "untouched evaluator exit", "condition": "0.3.21; explicit TSV fails as expected", "value": 1, "unit": "exit-code", "denominator": null, "denominator_note": "Expected exit code, not a percentage."},
+        {"name": "untouched evaluator exit", "condition": "0.3.22; explicit TSV fails as expected", "value": 1, "unit": "exit-code", "denominator": null, "denominator_note": "Expected exit code, not a percentage."}
+      ],
+      "limitations": ["Exact supersession checked on both installations.", "Default CSV, explicit CSV and unsupported-format probes pass; explicit TSV is intentionally absent in untouched code.", "No model made a code edit. No advantage over maintained files, actual agent compliance, or native client activation is claimed.", "Different Python versions are compatibility observations, not a version performance comparison."]
+    },
+    {
+      "id": "configuration-pilot-2026-09-25-0-3-14",
+      "kind": "maintainer-historical-model-pilot",
+      "producer": "Selvedge maintainers",
+      "observed_on": "2026-09-25",
+      "date_basis": "UTC date of the published 48-trial run",
+      "versions": ["0.3.14"],
+      "scope": "Four author-written synthetic configuration-choice cases; Claude Code 2.1.170, requested and resolved model claude-sonnet-4-6, three concurrent clients.",
+      "method": "Four conditions, three repeats per case; 48 measured trials completed. Tool traces, prompts, final configurations, excluded smoke failures and per-trial outcomes publicly recorded.",
+      "comparator": "No prior memory, maintained decision-file fixture, same facts inline, and actual Selvedge MCP retrieval.",
+      "source_receipts": [
+        {"url": "https://github.com/masondelan/selvedge/blob/0ee3fb29f8220cb5c904f66a6639738c68566cb2/bench/decision_memory/results/2026-09-25/README.md", "role": "result", "snapshot": "pinned source blob 9c07a9fb59615e9c72befc727b9b87c802cc6bc1"},
+        {"url": "https://selvedge.sh/guides/evaluate-decision-memory/#initial-pilot-results", "role": "human-summary", "snapshot": "2026-09-25 results summarized in Dec29 guide"}
+      ],
+      "measurements": [
+        {"name": "correct final choice", "condition": "no prior memory", "value": 8, "unit": "trials", "denominator": 12, "denominator_note": "Measured condition trials."},
+        {"name": "correct final choice", "condition": "decision-file fixture", "value": 12, "unit": "trials", "denominator": 12, "denominator_note": "Measured condition trials."},
+        {"name": "correct final choice", "condition": "same facts inline", "value": 12, "unit": "trials", "denominator": 12, "denominator_note": "Measured condition trials."},
+        {"name": "correct final choice", "condition": "Selvedge MCP retrieval", "value": 12, "unit": "trials", "denominator": 12, "denominator_note": "Measured condition trials."},
+        {"name": "relevant record retrieved before edit", "condition": "Selvedge only; relevant memory cases", "value": 9, "unit": "trials", "denominator": 9, "denominator_note": "Relevant-prior-memory trials within 12 Selvedge condition trials; three unrelated-memory trials were correct without retrieval."},
+        {"name": "measured trials completed", "condition": "all four conditions", "value": 48, "unit": "trials", "denominator": 48, "denominator_note": "Measured trials; technical smoke runs excluded."}
+      ],
+      "limitations": ["Historical 0.3.14 result; not evidence about 0.3.22.", "Maintained-file and inline-facts arms tied Selvedge on final choices.", "Retrieval totals are observations, not directly comparable success rates.", "Small author-written configuration fixture; no general causal inference, real coding performance, native hook reliability, or comparative product superiority.", "One failed technical smoke run and subsequent four-run smoke are excluded and separately retained."]
+    }
+  ]
+}
