@@ -25,6 +25,51 @@ stray empty `.selvedge/` upstream won't hijack resolution.
 step matched (`env`, `walkup`, or `global`). `selvedge doctor` uses this so the "which
 DB are we using?" answer is unambiguous.
 
+### Doctor exits zero but my decision is missing
+
+A zero exit from `selvedge doctor` means no check reported `FAIL`. Warnings can still
+be present. An existing database selected through `SELVEDGE_DB` can also look healthy
+while pointing to the wrong project. In Selvedge 0.3.22, a missing database can report
+`Schema version` as `WARN` rather than fail the command.
+
+From your intended project directory, first check the working directory and override.
+These shell commands do not write files (Bash or Zsh):
+
+```bash
+pwd
+printf 'SELVEDGE_DB=%s\n' "${SELVEDGE_DB:-<unset>}"
+test -f .selvedge/selvedge.db && echo 'Project database exists'
+```
+
+Then run `selvedge doctor --json` and inspect the `Database path` check, including its
+resolution source. The diagnostic is not a strictly read-only filesystem operation:
+on 0.3.22 it can create the parent directory for an override or global fallback, even
+when no database exists. Do not initialize a new database to recover missing history.
+
+If the override is unintentionally selecting a different store, correct it for the
+intended session or client. After checking that the replacement path belongs to the
+project, restart the client if its configuration changed. Confirm both sessions resolve
+the same existing database, then replace the example below with your saved entity key:
+
+```bash
+selvedge history --entity 'src/export.py::write_rows' --json
+selvedge prior-attempts 'src/export.py::write_rows' --json-report
+```
+
+Use `history` to inspect recorded events. Its entity filter matches a prefix and it
+returns up to 50 entries by default; check the exact entity, saved record ID and
+reasoning. `prior-attempts` is narrower by default: it surfaces high-confidence
+rejections, reversions and standalone verdicts, not every ordinary decision.
+`--all` widens recall but is not a complete history query. The recall command records
+local tool use, so it is not a filesystem-read-only probe.
+
+A `query_status` of `no_match` with `integrity.status` of `intact` is possible: the
+local chain check does not establish that the queried store or entity is the one you
+intended, or that the record qualifies for that recall query. Neither history nor
+recall proves that a client activated its hooks or that an agent used the record.
+For those checks, see [verify your first decision](/guides/verify-first-decision/)
+and [agent lifecycle hooks](/guides/agent-lifecycle-hooks/).
+
 ## Environment variables
 
 | Variable | Default | Effect |
