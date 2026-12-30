@@ -205,6 +205,8 @@ The [evaluation guide](https://selvedge.sh/guides/evaluate-decision-memory/#try-
 
 The [engineering journal](https://selvedge.sh/journal/) connects shipped work, experiments and proposals to the project thesis: preserve the reasons and constraints behind decisions when tools change. It labels their status and links public source evidence. A proposal or passing engineering experiment is not a released feature.
 
+[Decision migration rehearsal](https://selvedge.sh/journal/decision-migration-rehearsal/) compares independently transferred Selvedge 0.3.22 and equal-facts Markdown records in 13 frozen, synthetic cases. Both preserved original IDs and 18 canonical fields, matched 13 review states, and passed 9 of 13 scripted edit checks; two of five expired decisions were still incompatible. Per-artifact median 1,635 versus 778 bytes is not token cost or a latency claim. The article links the frozen oracle, protocol, harness and JSONL evidence. No actual model behavior or arbitrary history-merge claim.
+
 [Decision Lab: safe retry](https://selvedge.sh/journal/decision-lab-safe-retry/) explains the repository harness fix in PR #130: actual 0.3.21 and 0.3.22 synthetic stdio checks preserved three decision facts and exact supersession; no model edit or superiority claim. Preflight failure leaves the requested run path absent, while a later partial run must be retained and a new path used.
 
 [0.3.22: faster dense recall](https://selvedge.sh/journal/release-0-3-22-dense-recall/) records the shipped retrieval improvement, the matched synthetic benchmark, narrow diagnostics fixes, and distribution limits.
