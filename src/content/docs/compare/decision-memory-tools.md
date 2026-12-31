@@ -1,7 +1,7 @@
 ---
 title: Decision memory and AI coding tools, compared
 description: A sourced comparison of coding-agent decision history, memory, trace capture, architecture governance and review tools, with a practical test for choosing between them.
-lastUpdated: 2026-12-29
+lastUpdated: 2026-12-31
 structuredData:
   type: techarticle
 ---
@@ -10,7 +10,7 @@ Coding agents and teams have more than one kind of memory to preserve: the code 
 
 The useful question is not which tool has the most features. It is **which record must survive a handoff, and what evidence will you need before trusting it?**
 
-We maintain Selvedge. This is a documentation- and source-based comparison reviewed December 24 Pacific time (December 25, 2026 UTC; Second Brain added December 26; the Selvedge release, Entire Brain and adjacent migration workflows reviewed December 27), using the specific [source snapshots below](#sources-and-scope). It is not an independent benchmark, a security audit, or a claim that one product is uniquely capable. Product features overlap, and availability may depend on a client, configuration, or plan.
+We maintain Selvedge. This is a documentation- and source-based comparison reviewed December 24 Pacific time (December 25, 2026 UTC; Second Brain added December 26; the Selvedge release, Entire Brain and adjacent migration workflows reviewed December 27; ADRFlow and Agent Memory Bridge reviewed December 31), using the specific [source snapshots below](#sources-and-scope). It is not an independent benchmark, a security audit, or a claim that one product is uniquely capable. Product features overlap, and availability may depend on a client, configuration, or plan.
 
 ## Where Selvedge fits today
 
@@ -31,6 +31,8 @@ For the exact released scope, see [0.3.22](https://github.com/masondelan/selvedg
 | Tool | What its sources describe | When to evaluate it |
 |---|---|---|
 | **Selvedge 0.3.22** | Explicit entity-keyed events, reject/revert and supersession history, revisit/expiry signals, local deterministic lookup, changesets and bounded native interchange. | A second agent needs the stated reason a particular code entity should or should not change, and the evidence to reconsider it. |
+| **[ADRFlow](https://github.com/memvid/adrflow/blob/daa0e301e2d352397932d0a9e86b89ab1a64a69b/README.md)** | Apache-2.0; local Memvid file, explicit and agent-prompted decision capture, text search, status/category/date filters, acceptance, deprecation, supersession and Markdown ADR export. | You want an ADR-oriented MCP workflow with human-readable exports. Test whether the client offers to save decisions and whether rejected alternatives and current conditions are available on the next task. |
+| **[Agent Memory Bridge](https://github.com/zzhang82/Agent-Memory-Bridge/blob/14e48d0cfefd6da3f68218631423aa03e0c4b5b1/README.md)** | MIT; shared project ADR records and revision trails, reminders to record or retrieve decisions, conflict review and optional GitHub Action. Its documented trigger coverage differs by client; the agent still performs the capture and retrieval. | You want agent-assisted upkeep of a project's decision record across clients, including reviewing changed or conflicting decisions. Test project namespacing, the actual client reminder path and the evidence carried into a new session. |
 | **[PROJECTMEM v0.3.8](https://github.com/riponcm/projectmem/blob/v0.3.8/README.md)** | MIT; local append-only typed issue, hypothesis, attempt, fix, decision and note log. Explicit supersession, Git churn/staleness cues, import mapping/dry runs, and advisory precommit/edit hooks (documented as non-blocking). | You want a lightweight project journal for investigations, attempted fixes and decisions with Git-aware reminders. Compare its typed entries and handoff behavior to Selvedge's entity queries and linked transfer contract. |
 | **[Repowise v0.65.0](https://github.com/repowise-dev/repowise/blob/v0.65.0/docs/layers/DECISIONS.md)** | AGPL-3.0 with separate commercial licensing; integrated code graph and governance, recorded/mined rationale and rejected alternatives, governed-file evidence, Git-change review signals, reaffirm/supersede/deprecate, tracked YAML export/import of in-force decisions and cross-repository queries. | You want decisions tied to an existing code-intelligence graph, governed files and review lifecycle. Local-only/manual workflows are available; inspect its optional models, telemetry and hosted sync settings. |
 | **[Entire CLI v0.14.1](https://github.com/entireio/cli/blob/v0.14.1/README.md) + [Entire Brain v0.7.0](https://github.com/entireio/entire-brain/blob/v0.7.0/README.md)** | MIT-licensed CLI and Brain; CLI captures agent sessions/checkpoints in Git refs, supports search and resume; Brain retains durable authored or inferred facts, including past decisions, supports pre-task context and search, and offers terminal and offline graph browsing. Its verification checks retained source references rather than the correctness of a conclusion. The pinned CLI architecture describes removal of file-restoring rewind. | You need session provenance and handoff context, or durable facts derived from agent work. Check transcript push defaults/private-remote options and Brain's optional hosted sync and model-backed fact extraction before using private material. |
@@ -64,7 +66,7 @@ Portable Markdown is a credible same-facts baseline, including the format docume
 
 | If the requirement is... | Compare... |
 |---|---|
-| Preserve a stated decision, rejection and later reconsideration about a specific code entity | Selvedge, PROJECTMEM, Repowise and maintained ADRs. |
+| Preserve a stated decision, rejection and later reconsideration about a specific code entity | Selvedge, PROJECTMEM, Repowise, ADRFlow, Agent Memory Bridge and maintained ADRs. |
 | Carry decisions and authority across separately owned repositories | AsDecided federation, Repowise's cross-repository queries and Selvedge's bounded native transfer; test explicit links and conflict behavior. |
 | Keep track of decisions and lessons when modernizing a stack | GitHub Copilot upgrade, AWS Transform custom, maintained ADRs and Selvedge's released recording and retrieval. Revalidate changed assumptions independently. |
 | Recover sessions, receipts and an agent's working context | Entire CLI/Brain, Origin and other session/attribution tools. |
@@ -97,6 +99,8 @@ Selvedge's [roadmap](/project/roadmap/) discusses future decision and verificati
 
 These source snapshots are linked to the claims above. Pinned commits or tagged releases establish what documentation we reviewed; they do not establish that each integration was exercised. Consult upstream for current permissions, versions, license terms and setup.
 
+- ADRFlow: [pinned README](https://github.com/memvid/adrflow/blob/daa0e301e2d352397932d0a9e86b89ab1a64a69b/README.md) (reviewed December 31, 2026; source description only).
+- Agent Memory Bridge: [pinned README](https://github.com/zzhang82/Agent-Memory-Bridge/blob/14e48d0cfefd6da3f68218631423aa03e0c4b5b1/README.md) (reviewed December 31, 2026; source description only).
 - PROJECTMEM: [v0.3.8 README](https://github.com/riponcm/projectmem/blob/v0.3.8/README.md), [changelog](https://github.com/riponcm/projectmem/blob/v0.3.8/CHANGELOG.md).
 - Repowise: [v0.65.0 README](https://github.com/repowise-dev/repowise/blob/v0.65.0/README.md), [decision layer](https://github.com/repowise-dev/repowise/blob/v0.65.0/docs/layers/DECISIONS.md).
 - Entire: [CLI v0.14.1 README](https://github.com/entireio/cli/blob/v0.14.1/README.md), [CLI license](https://github.com/entireio/cli/blob/v0.14.1/LICENSE), [session/checkpoint architecture, pinned snapshot](https://github.com/entireio/cli/blob/360fff117acab8e1a1935e67522cd2207fb4d46f/docs/architecture/sessions-and-checkpoints.md), [Brain v0.7.0 README](https://github.com/entireio/entire-brain/blob/v0.7.0/README.md) (Brain reviewed December 27, 2026).
