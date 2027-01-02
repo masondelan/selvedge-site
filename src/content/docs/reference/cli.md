@@ -328,8 +328,9 @@ Decisions that are due for a revisit — the CLI mirror of the `stale_decisions`
   package metadata, the event log itself, and the clock. No network, no LLM.
   `expired_pattern` names the grammar shape that fired.
 - **`manual_review`** (v0.3.11) — a `library:` condition whose dependency isn't locally
-  observable, presented for a human instead of guessed at. `manual:LABEL` conditions
-  never auto-fire; they surface here too.
+  observable, presented for a human instead of guessed at. A `manual:LABEL` condition
+  does not fire or surface a stale row by itself. The label remains in history and
+  prior-attempts; another revisit rule may still surface the same decision.
 - **`revisit_due`** — `revisit_after` has passed **and** the entity is still in active
   use (pure age never surfaces).
 - **`review_suggested`** (v0.3.9.1) — a later change event keyword-matched the
